@@ -4,24 +4,21 @@
 <p>Este documento descreve como funciona o processo de <strong>Pull Requests</strong>, <strong>branches</strong>, <strong>commits</strong> e <strong>padrões de contribuição</strong> no projeto da <strong>FIAP</strong>. É essencial seguir essas orientações para manter a organização e qualidade do código.</p>
 <hr>
 <h2>Índice</h2>
-<blockquote>
-<p>⚠️ <strong>Importante:</strong> os links abaixo funcionam corretamente em arquivos <code inline="">.md</code> renderizados no GitHub. Se você estiver visualizando isso fora do GitHub (como neste editor ou no ChatGPT), os links podem não funcionar como esperado.</p>
-</blockquote>
 <ol>
 <li>
-<p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#vis%C3%A3o-geral">Visão geral</a></p>
+<p>Visão geral</p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#branches-principais">Branches principais</a></p>
+<p>Branches principais</p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#fluxo-de-trabalho-com-branches">Fluxo de trabalho com branches</a></p>
+<p>Fluxo de trabalho com branches</p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#padr%C3%A3o-de-commits">Padrão de commits</a></p>
+<p>Padrão de commits</p>
 </li>
 <li>
-<p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#como-abrir-um-pull-request-pr">Como abrir um Pull Request (PR)</a></p>
+<p>Como abrir um Pull Request (PR)</p>
 </li>
 </ol>
 <hr>
