@@ -226,11 +226,11 @@ Este documento descreve como funciona o processo de **Pull Requests**, **branche
 
 > ⚠️ **Importante:** os links abaixo funcionam corretamente em arquivos `.md` renderizados no GitHub. Se você estiver visualizando isso fora do GitHub (como neste editor ou no ChatGPT), os links podem não funcionar como esperado.
 
-1. [[Visão geral](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#vis%C3%A3o-geral)](#visão-geral)
-2. [[Branches principais](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#branches-principais)](#branches-principais)
-3. [[Fluxo de trabalho com branches](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#fluxo-de-trabalho-com-branches)](#fluxo-de-trabalho-com-branches)
-4. [[Padrão de commits](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#padr%C3%A3o-de-commits)](#padrão-de-commits)
-5. [[Como abrir um Pull Request (PR)](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#como-abrir-um-pull-request-pr)](#como-abrir-um-pull-request-pr)
+1. [[Visão geral](#visão-geral)
+2. [[Branches principais](#branches-principais)
+3. [[Fluxo de trabalho com branches](#fluxo-de-trabalho-com-branches)
+4. [[Padrão de commits](#padrão-de-commits)
+5. [[Como abrir um Pull Request (PR)]](#como-abrir-um-pull-request-pr)
 
 ---
 
