@@ -50,7 +50,7 @@ A modelagem e o fluxo do sistema foram desenhados de forma colaborativa usando o
 
 ---
 
-> Para detalhes sobre o processo de contribuição e Pull Requests, acesse o documento [[📄 Guia de Contribuição](https://chatgpt.com/c/Contributing%20Guide.md)](./Contributing%20Guide.md).
+> Para detalhes sobre o processo de contribuição e Pull Requests, acesse o documento [[📄 Guia de Contribuição]](./Contributing%20Guide.md).
 
 ---
 
