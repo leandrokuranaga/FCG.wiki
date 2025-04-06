@@ -3,7 +3,10 @@
 <!--StartFragment--><html><head></head><body><h1>📘 Guia de Contribuição – Processo de Pull Requests e Commits</h1>
 <p>Este documento descreve como funciona o processo de <strong>Pull Requests</strong>, <strong>branches</strong>, <strong>commits</strong> e <strong>padrões de contribuição</strong> no projeto da <strong>FIAP</strong>. É essencial seguir essas orientações para manter a organização e qualidade do código.</p>
 <hr>
-<h2>📚 Índice</h2>
+<h2>Índice</h2>
+<blockquote>
+<p>⚠️ <strong>Importante:</strong> os links abaixo funcionam corretamente em arquivos <code inline="">.md</code> renderizados no GitHub. Se você estiver visualizando isso fora do GitHub (como neste editor ou no ChatGPT), os links podem não funcionar como esperado.</p>
+</blockquote>
 <ol>
 <li>
 <p><a href="https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#vis%C3%A3o-geral">Visão geral</a></p>
@@ -22,10 +25,10 @@
 </li>
 </ol>
 <hr>
-<h2>📌 Visão geral</h2>
+<h2>Visão geral</h2>
 <p>Essa página mostra o processo de Pull Requests dentro do que foi criado em <code inline="">.github/PULL_REQUESTS_TEMPLATE.md</code>, além de explicar como funciona o GitFlow e os padrões de commits adotados.</p>
 <hr>
-<h2>1. Branches principais</h2>
+<h2>Branches principais</h2>
 <h3><code inline="">main</code></h3>
 <ul>
 <li>
@@ -54,7 +57,7 @@
 </li>
 </ul>
 <hr>
-<h2>2. Fluxo de trabalho com branches</h2>
+<h2>Fluxo de trabalho com branches</h2>
 <h3><code inline="">feature/fase-X</code></h3>
 <ul>
 <li>
@@ -93,7 +96,7 @@
 <h4>🖼️ Visual do Gitflow:</h4>
 <p><img src="https://github.com/user-attachments/assets/4d0b5522-9879-424c-8eb4-0ae6689d7b84" alt="Imagem do WhatsApp de 2025-03-31 à(s) 19 37 38_89190228"></p>
 <hr>
-<h2>3. Padrão de commits</h2>
+<h2>Padrão de commits</h2>
 <h3>Estrutura:</h3>
 <pre><code>tipo(escopo): mensagem curta
 </code></pre>
@@ -138,7 +141,7 @@ build: atualizar versão do SDK .NET
 ci: adicionar pipeline de testes no GitHub Actions
 </code></pre>
 <hr>
-<h2>4. Como abrir um Pull Request (PR)</h2>
+<h2>Como abrir um Pull Request (PR)</h2>
 <ol>
 <li>
 <p>Pegue uma Issue aberta e dê assign para você.</p>
@@ -219,7 +222,9 @@ Este documento descreve como funciona o processo de **Pull Requests**, **branche
 
 ---
 
-## 📚 Índice
+## Índice
+
+> ⚠️ **Importante:** os links abaixo funcionam corretamente em arquivos `.md` renderizados no GitHub. Se você estiver visualizando isso fora do GitHub (como neste editor ou no ChatGPT), os links podem não funcionar como esperado.
 
 1. [[Visão geral](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#vis%C3%A3o-geral)](#visão-geral)
 2. [[Branches principais](https://chatgpt.com/c/67f2bec7-274c-800e-9a93-35d54ca56ee9#branches-principais)](#branches-principais)
@@ -229,13 +234,13 @@ Este documento descreve como funciona o processo de **Pull Requests**, **branche
 
 ---
 
-## 📌 Visão geral
+## Visão geral
 
 Essa página mostra o processo de Pull Requests dentro do que foi criado em `.github/PULL_REQUESTS_TEMPLATE.md`, além de explicar como funciona o GitFlow e os padrões de commits adotados.
 
 ---
 
-## 1. Branches principais
+## Branches principais
 
 ### `main`
 - Branch **mais estável** do projeto.
@@ -250,7 +255,7 @@ Essa página mostra o processo de Pull Requests dentro do que foi criado em `.gi
 
 ---
 
-## 2. Fluxo de trabalho com branches
+## Fluxo de trabalho com branches
 
 ### `feature/fase-X`
 - Representa a **fase atual de desenvolvimento** do projeto.
@@ -270,7 +275,7 @@ Essa página mostra o processo de Pull Requests dentro do que foi criado em `.gi
 
 ---
 
-## 3. Padrão de commits
+## Padrão de commits
 
 ### Estrutura:
 ```
@@ -314,7 +319,7 @@ ci: adicionar pipeline de testes no GitHub Actions
 
 ---
 
-## 4. Como abrir um Pull Request (PR)
+## Como abrir um Pull Request (PR)
 
 1. Pegue uma Issue aberta e dê assign para você.
 2. Se a Issue não tiver label, adicione uma correspondente à atividade.
