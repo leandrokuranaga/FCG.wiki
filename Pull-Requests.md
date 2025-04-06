@@ -69,4 +69,8 @@ obs: Siga o template para que possamos nos organizar e avaliar melhor o pull req
 
 Se houver algum comentário solicitando alterações faça, teste e suba a implementação e peça para a pessoa reavaliar seu PR.
 
+Temos um canal no discord para PR's mas podem usar o whatsapp tambem 
+![image](https://github.com/user-attachments/assets/7bb60796-ec83-476f-8809-7028bba3a6aa)
+
+
 Assim que tiver 2 aprovadores e todas pendências forem resolvidas, dê squash e merge na branch Feature/X-Fase
