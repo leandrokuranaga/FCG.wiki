@@ -6,13 +6,12 @@ Este documento descreve como funciona o processo de **Pull Requests**, **branche
 
 ## Índice
 
-> ⚠️ **Importante:** os links abaixo funcionam corretamente em arquivos `.md` renderizados no GitHub. Se você estiver visualizando isso fora do GitHub (como neste editor ou no ChatGPT), os links podem não funcionar como esperado.
 
-1. [[Visão geral](#visão-geral)
-2. [[Branches principais](#branches-principais)
-3. [[Fluxo de trabalho com branches](#fluxo-de-trabalho-com-branches)
-4. [[Padrão de commits](#padrão-de-commits)
-5. [[Como abrir um Pull Request (PR)]](#como-abrir-um-pull-request-pr)
+1. [Visão geral](#visão-geral)
+2. [Branches principais](#branches-principais)
+3. [Fluxo de trabalho com branches](#fluxo-de-trabalho-com-branches)
+4. [Padrão de commits](#padrão-de-commits)
+5. [Como abrir um Pull Request (PR)](#como-abrir-um-pull-request-pr)
 
 ---
 
