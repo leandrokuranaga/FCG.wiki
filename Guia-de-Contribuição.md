@@ -78,6 +78,49 @@ hotfix/1.0.1 ----> main (tag v1.0.1)
         |
         v
      develop
+
+```
+
+# Gitflow
+
+## 🔧 Feature
+
+- Criamos uma branch a partir da `develop`.
+- Fazemos as alterações necessárias.
+- Abrimos um Pull Request (PR) para a `develop`.
+
+![Gitflow Feature](https://github.com/user-attachments/assets/85e58751-db02-4935-99a2-81defc57570d)
+
+---
+
+## 🚀 Release
+
+- Criamos uma branch `release/x.y.z` a partir da `develop`.
+- Testamos e estabilizamos as alterações.
+- Abrimos dois PRs:
+  - Um para a `main`
+  - Outro para a `develop` (para manter as branches sincronizadas)
+
+📌 Exemplo: `release/1.0.0`
+
+![Gitflow Release](https://github.com/user-attachments/assets/e44cf226-252e-4ec2-a207-1b9ad82fd563)
+
+---
+
+## 🛠️ Hotfix
+
+- Criamos uma branch `hotfix/x.y.z` a partir da `main`.
+- Corrigimos o problema identificado.
+- Abrimos dois PRs:
+  - Um para a `main`
+  - Outro para a `develop` (para refletir a correção no fluxo de desenvolvimento)
+
+📌 Exemplo: `hotfix/1.0.1`
+
+![Gitflow Hotfix](https://github.com/user-attachments/assets/f36c4423-51a5-4d25-b2cc-8660b1cd71b3)
+
+
+
 ---
 
 ## Padrão de commits
