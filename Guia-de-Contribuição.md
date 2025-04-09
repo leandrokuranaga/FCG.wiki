@@ -174,9 +174,9 @@ ci: adicionar pipeline de testes no GitHub Actions
 
 ![image](https://github.com/user-attachments/assets/fb7f0841-0044-4e24-8eaa-6406e1e43e96)
 
-3. Crie uma branch a partir de `feature/fase-X`:
+3. Crie uma branch a partir de `dev`:
 ```bash
-git checkout -b feature/add-user-controller feature/fase-X
+git checkout -b feature/add-user-controller dev
 ```
 
 4. Faça a implementação e utilize o padrão de commit:
