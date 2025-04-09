@@ -204,7 +204,7 @@ feat(user): add user controller
 ![image](https://github.com/user-attachments/assets/7bb60796-ec83-476f-8809-7028bba3a6aa)
 
 8. Após 2 aprovadores e todas as pendências resolvidas:
-   - Faça **Squash and Merge** na branch `feature/fase-X`
+   - Faça **Squash and Merge** na branch `dev`
 
 ---
 
