@@ -29,31 +29,55 @@ Essa página mostra o processo de Pull Requests dentro do que foi criado em `.gi
 - Usada apenas para **deploys em produção**.
 - Toda alteração nela deve vir de um **Pull Request**.
 
-### `dev`
-- Branch usada para **testes e releases**.
-- Exemplo: ao finalizar uma fase (ex: Fase 1), cria-se uma **tag de release**.
-- Também **não recebe commits diretos**, apenas via PR.
+### `develop`
+- Branch usada para **desenvolvimento contínuo** e integração de features.
+- Recebe PRs de branches `feature/*`, `hotfix/*` e `release/*`.
 
 ---
 
 ## Fluxo de trabalho com branches
 
-### `feature/fase-X`
-- Representa a **fase atual de desenvolvimento** do projeto.
-- Toda a fase é desenvolvida aqui.
-- ❌ Não comitar direto (exceto casos autorizados).
-- ✅ Todo trabalho deve vir via **Pull Request**.
-
-### `feature/XXXX`
-- Branches criadas **a partir da `feature/fase-X`**, baseadas em Issues.
+### 🔧 `feature/*`
+- Criadas a partir de `develop`.
+- Representam **funcionalidades específicas**.
 - Exemplo:
   - Issue: "Criar endpoint POST na controller USERS"
   - Branch: `feature/add-users`
-- Ao finalizar, abrir PR para `feature/fase-X`.
+- Finalizou? Abra um PR para `develop`.
 
-#### 🖼️ Visual do Gitflow:
-![Imagem do WhatsApp de 2025-03-31 à(s) 19 37 38_89190228](https://github.com/user-attachments/assets/4d0b5522-9879-424c-8eb4-0ae6689d7b84)
+### 🚀 `release/*`
+- Criadas a partir da `develop` quando o projeto está pronto para uma nova versão.
+- Usadas para **testes finais**, ajustes de versão, revisão de documentação e changelog.
+- Após revisão, deve ser feito:
+  - PR para `main` (release oficial com tag)
+  - PR para `develop` (para sincronizar alterações feitas na release)
 
+### 🔥 `hotfix/*`
+- Criadas a partir da `main` quando é necessário corrigir algo urgente em produção.
+- Após correção, deve ser feito:
+  - PR para `main` (para corrigir produção)
+  - PR para `develop` (para manter tudo sincronizado)
+
+---
+
+### 🖼️ Visual do Git Flow Simplificado:
+
+```plaintext
+feature/login
+        |
+        v
+     develop
+        |
+        v
+  release/1.0.0 ----> main  (merge + tag v1.0.0)
+        |
+        v
+     develop  (merge de volta pra manter histórico)
+
+hotfix/1.0.1 ----> main (tag v1.0.1)
+        |
+        v
+     develop
 ---
 
 ## Padrão de commits
