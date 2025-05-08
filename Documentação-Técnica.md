@@ -40,7 +40,6 @@ Para o desenvolvimento do projeto, foram adotadas tecnologias modernas e boas pr
   - XUnit
   - Moq
 - **Testes Behavior Driven Development (BDD)**
-- **Repository Pattern + Unit of Work**
 - **Repository Pattern combinado com Unit of Work**
 - **Versionamento de API**
 - **FluentValidation**
