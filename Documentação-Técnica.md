@@ -467,3 +467,61 @@ dotnet run --project ./src/Fiap.Api
 ### 🎮📚 Biblioteca de Jogos do Usuário Logado
 
 **GET** `/api/v1/users/users-games`
+
+## 📚Testes e Documentação
+
+### Postman
+
+#### 1. Autenticação
+
+![image](https://github.com/user-attachments/assets/fe9b8aa8-08f8-42ed-808a-20a4a8b0e188)
+
+---
+
+#### 2. Games
+
+- `GET /api/v1/games`: Retorna a lista de todos os jogos cadastrados.
+![image](https://github.com/user-attachments/assets/f8c20416-109a-4b1c-8d10-f5b07720c6e6)
+
+- `POST /api/v1/games`: Cria um novo jogo.
+![image](https://github.com/user-attachments/assets/1f6aaee7-3bc7-4c36-97ee-7d1e82769344)
+
+---
+
+#### 3. Promoções
+
+- `POST /api/v1/promotions`: Cadastra uma nova promoção.
+![image](https://github.com/user-attachments/assets/3a925e35-a57b-4ab3-a6f4-9cf88901f844)
+
+- `PATCH /api/v1/promotions/{id}`: Atualiza um valor para uma promoção para N ou 0 jogos.
+![image](https://github.com/user-attachments/assets/2b93fb19-6b2d-4e0b-b0f5-7540ee60b26c)
+
+---
+
+#### 4. 👤 Usuários
+
+- `GET /api/v1/usuarios`: Retorna a lista de todos os usuários.
+![image](https://github.com/user-attachments/assets/919e7926-fa30-4f78-b87d-749533105656)
+
+- `GET /api/v1/usuarios/{id}`: Retorna os dados de um usuário específico.
+![image](https://github.com/user-attachments/assets/8a362aaa-cb64-402a-b83a-721e8e02838d)
+
+- `POST /api/v1/usuarios`: Cria um usuário.
+![image](https://github.com/user-attachments/assets/5e1d7d32-8212-4eff-8bac-6438aac1d9f1)
+
+- `POST /api/v1/create-admin`: Cria um usuário administrador.
+![image](https://github.com/user-attachments/assets/dcf7bf8b-cdf2-4d8d-8596-63bc6031e02f)
+
+- `PATCH /api/v1/usuarios/{id}`: Atualiza os dados de um usuário existente.
+![image](https://github.com/user-attachments/assets/4e07363b-a8e3-47fe-b4ed-381e31d1845d)
+
+- `DELETE /api/v1/usuarios/{id}`: Remove um usuário.
+![image](https://github.com/user-attachments/assets/29bd67d3-a3d6-4856-89e5-93d9ea713950)
+
+---
+
+### Swagger
+![image](https://github.com/user-attachments/assets/bd7327b6-8bb4-438c-9838-5154802db3a1)
+
+
+ 
