@@ -114,7 +114,7 @@ A API emite um token JWT que contém informações sobre a identidade do usuári
 
 Utilizamos a técnica de **Event Storming** para modelar os fluxos e entidades principais do sistema de forma colaborativa e visual.
 
-> 🔗 Acesse o board do Miro: [	Acesse o board do Miro: https://miro.com/app/board/uXjVIE-KxU8=/?share_link_id=93392242022](	Acesse o board do Miro: https://miro.com/app/board/uXjVIE-KxU8=/?share_link_id=93392242022)
+> 🔗 [Acesse o board do Miro](https://miro.com/app/board/uXjVIE-KxU8=/?share_link_id=93392242022)
 
 Esse modelo foi essencial para definir:
 - A separação de responsabilidades entre os contextos
@@ -135,9 +135,9 @@ Esse modelo foi essencial para definir:
 
 ### 🔗 Relacionamentos
 
-- `Users` → `LibraryGames`: 1:N (um usuário tem uma biblioteca) 
-- `LibraryGames` → `Games`: N:1 (uma biblioteca contém vários jogos, com informações como data e preço de compra) 
-- `Games` → `Promotions`: N:1 (um jogo pode estar em uma promoção) - (opcional)
+- `Users` → `LibraryGames`: 1:1 (Cada usuário possui uma única biblioteca de jogos) 
+- `LibraryGames` → `Games`: 1:N (Uma biblioteca pode conter vários jogos, com informações adicionais como data de compra e valor pago) 
+- `Promotions` → `Games`  : 1:N (Uma promoção pode estar associada a múltiplos jogos, mas sua aplicação é opciona)
 
 ## 🧠 Relacionamento das Tabelas
 
