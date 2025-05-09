@@ -46,7 +46,7 @@ Este projeto é a base para as próximas fases, que incluirão matchmaking e ger
 
 A modelagem e o fluxo do sistema foram desenhados de forma colaborativa usando o Excalidraw:
 
-[[🔗 Acessar diagrama no Excalidraw](https://excalidraw.com/#room=7645a7c70457e4d1c3e5,ed0YSWwHpFDeuJywxG260A)](https://excalidraw.com/#room=7645a7c70457e4d1c3e5,ed0YSWwHpFDeuJywxG260A)
+[🔗 Acessar diagrama no Excalidraw](https://excalidraw.com/#room=7645a7c70457e4d1c3e5,ed0YSWwHpFDeuJywxG260A)
 
 ---
 
