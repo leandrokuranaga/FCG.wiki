@@ -15,12 +15,6 @@ O **FCG** é uma aplicação backend em **.NET 8**, com o objetivo de simular um
 
 ---
 
-## 📈 Status do Projeto
-
-- 🚧 Em desenvolvimento
-
----
-
 ## 📚 Repositórios e Links
 - Repositório: https://github.com/leandrokuranaga/fiap-back
 - Acesse a Wiki: https://github.com/leandrokuranaga/fiap-back/wiki
@@ -48,7 +42,7 @@ Para o desenvolvimento do projeto, foram adotadas tecnologias modernas e boas pr
   - Autenticação	
   - Autorização
 
-### 🧱 Camadas da Arquitetura
+## 🗃️ Estrutura de Pastas
 
 ```plaintext
 ─ API Layer
@@ -88,25 +82,6 @@ A API emite um token JWT que contém informações sobre a identidade do usuári
 - [📘 .NET 8](https://learn.microsoft.com/en-us/dotnet/)
 - [📘 EF Core](https://learn.microsoft.com/en-us/ef/core/)
 - [📘 Docker](https://docs.docker.com/)
-
----
-
-## 🗃️ Estrutura de Pastas
-
-```plaintext
-.
-└── Fiap/
-    ├── src/
-    │   ├── Fiap.Api    
-    │   ├── Fiap.Application
-    │   ├── Fiap.Domain
-    │   ├── Fiap.Infra.Data 
-    │   ├── Fiap.Infra.CrossCutting.IoC
-    │   └── Fiap.Infra.CrossCutting.Http
-    └── tests/
-        ├── Fiap.BDD.Tests
-        └── Fiap.Unit.Tests
-```
 
 ---
 
@@ -189,15 +164,13 @@ Inclui:
 * Usuário:
   * Criação de um usuário
   * Autenticação de usuário
-  * Visualização de promoções ativas
-  * Compra de jogo
   * Visualização da biblioteca de jogos
 
 * Usuário Admin:
   * Autenticação de usuário administrador
-  * Criação e edição de jogos
+  * Criação, edição e exclusão de jogos
   * Criação e edição de promoções
-  * Criação e edição usuários
+  * Criação, edição e exclusão de usuários
 
 ---
 
@@ -413,6 +386,17 @@ Acessar [README](https://github.com/leandrokuranaga/fiap-back/)
 
 - `DELETE /api/v1/usuarios/{id}`: Remove um usuário.
 ![image](https://github.com/user-attachments/assets/29bd67d3-a3d6-4856-89e5-93d9ea713950)
+
+---
+
+
+API collection:
+
+[![Collection](https://run.pstmn.io/button.svg)](https://github.com/leandrokuranaga/fiap-back/blob/dev/docs/Fase%201/FIAP.postman_collection.json)
+
+Caso queira facilidade nos testes com postman, recomendo utilizar como está na imagem as variáveis token e baseUrl
+![image](https://github.com/user-attachments/assets/5a4b8a22-f2cf-44f6-bb50-adcfc958e3e7)
+
 
 ---
 
