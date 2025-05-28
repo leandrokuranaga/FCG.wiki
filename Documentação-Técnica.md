@@ -194,7 +194,7 @@ A entrega será feita via **GitHub Releases**, publicada a partir da **branch `m
 
 ## 🛠️ Guia de Contribuição
 
-- Para mais detalhes sobre PRs e contribuições, acesse [📄 Guia de Contribuição](../../wiki/Guia-de-Contribuição)
+- Para mais detalhes sobre PRs e contribuições, acesse [📄 Guia de Contribuição](https://github.com/leandrokuranaga/fiap-back/wiki/Guia-de-Contribui%C3%A7%C3%A3o)
 
 ---
 
