@@ -1,6 +1,7 @@
 ## 📂 Navegação
 
 - [🏠 Início](Home)
-- [📚 Documentação Técnica Fiap Fase 1](Documentação-Técnica)
+- [📚 Documentação Técnica Fiap Fase 1](Documenta%C3%A7%C3%A3o-T%C3%A9cnica-da-fase-1)
+- [📚 Documentação Técnica Fiap Fase 2](Documenta%C3%A7%C3%A3o-T%C3%A9cnica-da-fase-2)
 - [📦 Arquitetura](Arquitetura)
 - [🛠️ Guia de contribuição](https://github.com/leandrokuranaga/fiap-back/wiki/Guia-de-Contribui%C3%A7%C3%A3o)
