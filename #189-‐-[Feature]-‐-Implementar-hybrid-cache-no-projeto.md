@@ -4,13 +4,13 @@ Ganhar performance na aplicação para as consultas de banco
 
 Link da estória: https://github.com/users/leandrokuranaga/projects/5/views/1?pane=issue&itemId=118604975&issue=leandrokuranaga%7Cfiap-back%7C189
 
-------
+---
 
 # Repositório
 
 https://github.com/leandrokuranaga/fiap-back
 
-------
+---
 
 # Implementação
 
@@ -18,269 +18,320 @@ https://github.com/leandrokuranaga/fiap-back
 
 Criar as abstrações **CacheService.cs** e **ICacheService.cs**
 
-**CacheService.cs**
+### CacheService.cs
 
-`using Microsoft.Extensions.Logging;`
-`using StackExchange.Redis;`
-`using System.Diagnostics.CodeAnalysis;`
-`using System.Text.Json;`
+```csharp
+using Microsoft.Extensions.Logging;
+using StackExchange.Redis;
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
 
-`namespace Fiap.Infra.CacheService;`
+namespace Fiap.Infra.CacheService;
 
-`[ExcludeFromCodeCoverage]`
-`public sealed class CacheService(HybridCache cache, IcconectionMultiplexer redis, ILogger<CacheService> logger) : ICacheService`
-`{`
-    `public Task SetAsync(string cacheTag, object cacheValue)`
-    `{`
-        `_logger.LogInformation("Creating cache\n\tTag: {0}", cacheTag);`
+[ExcludeFromCodeCoverage]
+public sealed class CacheService(HybridCache cache, IConnectionMultiplexer redis, ILogger<CacheService> logger) : ICacheService
+{
+    private static readonly HybridCacheEntryOptions CACHE_OPTIONS = new()
+    {
+        Expiration = TimeSpan.FromMinutes(30),
+        LocalCacheExpiration = TimeSpan.FromMinutes(5)
+    };
 
-        `if (cacheTag is null || cacheValue is null)`
-        `{`
-            `_logger.LogWarning("Cache not created {0} {1} cannot be null", nameof(cacheTag), nameof(cacheValue));`
-            `return Task.CompletedTask;`
-        `}`
+    public Task SetAsync(string cacheTag, object cacheValue)
+    {
+        logger.LogInformation("Creating cache\n\tTag: {0}", cacheTag);
 
-        `var bytes = JsonSerializer.SerializeToUtf8Bytes(cacheValue);`
+        if (cacheTag is null || cacheValue is null)
+        {
+            logger.LogWarning("Cache not created {0} {1} cannot be null", nameof(cacheTag), nameof(cacheValue));
+            return Task.CompletedTask;
+        }
 
-        `if (bytes is null)`
-        `{`
-            `_logger.LogWarning("Cache not created {0} cannot be null", nameof(bytes));`
-            `return Task.CompletedTask;`
-        `}`
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(cacheValue);
 
-        `return _cache.SetAsync(cacheTag, bytes, CACHE_OPTIONS);`
-    `}`
+        if (bytes is null)
+        {
+            logger.LogWarning("Cache not created {0} cannot be null", nameof(bytes));
+            return Task.CompletedTask;
+        }
 
-    `public async Task RemoveAsync(string cacheTag)`
-    `{`
-        `if (cacheTag is null)`
-            `return;`
+        return cache.SetAsync(cacheTag, bytes, CACHE_OPTIONS);
+    }
 
-        `var database = _redis.GetDatabase();`
+    public async Task RemoveAsync(string cacheTag)
+    {
+        if (cacheTag is null)
+            return;
 
-        `foreach (var endpoint in _redis.GetEndPoints())`
-        `{`
-            `var server = _redis.GetServer(endpoint);`
+        var database = redis.GetDatabase();
 
-            `var keys = server.KeysAsync(pattern: $"{cacheTag}*");`
+        foreach (var endpoint in redis.GetEndPoints())
+        {
+            var server = redis.GetServer(endpoint);
 
-            `await foreach (var key in keys)`
-            `{`
-                `_logger.LogInformation("Deleting key: {0}\n", key);`
+            var keys = server.KeysAsync(pattern: $"{cacheTag}*");
 
-                `var deletedStatus = await database.KeyDeleteAsync(key);`
+            await foreach (var key in keys)
+            {
+                logger.LogInformation("Deleting key: {0}\n", key);
 
-                `if (deletedStatus)`
-                    `_logger.LogInformation("Deleted Key: {0}", key);`
-                `else`
-                    `_logger.LogWarning("NOT Deleted Key: {0}", key);`
-            `}`
-        `}`
-    `}`
+                var deletedStatus = await database.KeyDeleteAsync(key);
 
-    `public Task RemoveAsync(params string[] cacheTags)`
-    `{`
-        `var taskArray = cacheTags.Select(tag => RemoveAsync(tag));`
+                if (deletedStatus)
+                    logger.LogInformation("Deleted Key: {0}", key);
+                else
+                    logger.LogWarning("NOT Deleted Key: {0}", key);
+            }
+        }
+    }
 
-        `return Task.WhenAll(taskArray);`
-    `}`
+    public Task RemoveAsync(params string[] cacheTags)
+    {
+        var taskArray = cacheTags.Select(tag => RemoveAsync(tag));
 
-    `public async Task<TResponse?> GetAsync<TResponse>(string cacheTag)`
-    `{`
-        `if (cacheTag is null)`
-            `return default;`
+        return Task.WhenAll(taskArray);
+    }
 
-        `_logger.LogInformation("Retrieving Cache\n\tTag: {0}\n", cacheTag);`
+    public async Task<TResponse?> GetAsync<TResponse>(string cacheTag)
+    {
+        if (cacheTag is null)
+            return default;
 
-        `var bytesReponse = await _cache.GetAsync(cacheTag);`
+        logger.LogInformation("Retrieving Cache\n\tTag: {0}\n", cacheTag);
 
-        `if (bytesReponse is null)`
-        `{`
-            `_logger.LogInformation("Retrieving Cache\n\tTag: {0}\n\tSuccess: {1}\n", cacheTag, false);`
+        var bytesResponse = await cache.GetAsync(cacheTag);
 
-            `return default;`
-        `}`
+        if (bytesResponse is null)
+        {
+            logger.LogInformation("Retrieving Cache\n\tTag: {0}\n\tSuccess: {1}\n", cacheTag, false);
 
-        `var response = await JsonSerializer.DeserializeAsync<TResponse>(new MemoryStream(bytesReponse));`
+            return default;
+        }
 
-        `_logger.LogInformation("Retrieving Cache\n\tTag: {0}\n\tSuccess: {1}\n", cacheTag, true);`
+        var response = await JsonSerializer.DeserializeAsync<TResponse>(new MemoryStream(bytesResponse));
 
-        `return response;`
-    `}`
+        logger.LogInformation("Retrieving Cache\n\tTag: {0}\n\tSuccess: {1}\n", cacheTag, true);
 
-    `public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<TResponse?> fallbackFunc)`
-    `{`
-        `var cachedResponse = await GetAsync<TResponse>(cacheTag);`
+        return response;
+    }
 
-        `if (cachedResponse is null)`
-        `{`
-            `var queryResponse = fallbackFunc();`
+    public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<TResponse?> fallbackFunc)
+    {
+        var cachedResponse = await GetAsync<TResponse>(cacheTag);
 
-            `if (queryResponse is not null)`
-                `await SetAsync(cacheTag, queryResponse);`
+        if (cachedResponse is null)
+        {
+            var queryResponse = fallbackFunc();
 
-            `return queryResponse;`
-        `}`
+            if (queryResponse is not null)
+                await SetAsync(cacheTag, queryResponse);
 
-        `return cachedResponse;`
-    `}`
+            return queryResponse;
+        }
 
-    `public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<ValueTask<TResponse>> fallbackFuncAsync)`
-    `{`
-        `var cachedResponse = await GetAsync<TResponse>(cacheTag);`
+        return cachedResponse;
+    }
 
-        `if (cachedResponse is null)`
-        `{`
-            `var queryResponse = await fallbackFuncAsync();`
+    public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<ValueTask<TResponse>> fallbackFuncAsync)
+    {
+        var cachedResponse = await GetAsync<TResponse>(cacheTag);
 
-            `if (queryResponse is not null)`
-                `await SetAsync(cacheTag, queryResponse);`
+        if (cachedResponse is null)
+        {
+            var queryResponse = await fallbackFuncAsync();
 
-            `return queryResponse;`
-        `}`
+            if (queryResponse is not null)
+                await SetAsync(cacheTag, queryResponse);
 
-        `return cachedResponse;`
-    `}`
+            return queryResponse;
+        }
 
-    `public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<Task<TResponse>> fallbackFuncAsync)`
-    `{`
-        `var cachedResponse = await GetAsync<TResponse>(cacheTag);`
+        return cachedResponse;
+    }
 
-        `if (cachedResponse is null)`
-        `{`
-            `var queryResponse = await fallbackFuncAsync();`
+    public async Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<Task<TResponse>> fallbackFuncAsync)
+    {
+        var cachedResponse = await GetAsync<TResponse>(cacheTag);
 
-            `if (queryResponse is not null)`
-                `await SetAsync(cacheTag, queryResponse);`
+        if (cachedResponse is null)
+        {
+            var queryResponse = await fallbackFuncAsync();
 
-            `return queryResponse;`
-        `}`
+            if (queryResponse is not null)
+                await SetAsync(cacheTag, queryResponse);
 
-        `return cachedResponse;`
-    `}`
-`}`
+            return queryResponse;
+        }
 
+        return cachedResponse;
+    }
+}
+```
 
-**ICacheService.cs**
+### ICacheService.cs
 
-`namespace Fiap.Infra.CacheService;`
+```csharp
+namespace Fiap.Infra.CacheService;
 
-`public interface ICacheService`
-`{`
-    `Task SetAsync(string cacheTag, object cacheValue);`
+public interface ICacheService
+{
+    Task SetAsync(string cacheTag, object cacheValue);
 
-    `Task RemoveAsync(string cacheTag);`
+    Task RemoveAsync(string cacheTag);
 
-    `Task RemoveAsync(params string[] cacheTags);`
+    Task RemoveAsync(params string[] cacheTags);
 
-    `Task<TResponse?> GetAsync<TResponse>(string cacheTag);`
+    Task<TResponse?> GetAsync<TResponse>(string cacheTag);
 
-    `Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<TResponse?> fallbackFunc);`
+    Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<TResponse?> fallbackFunc);
 
-    `Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<ValueTask<TResponse>> fallbackFuncAsync);`
+    Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<ValueTask<TResponse>> fallbackFuncAsync);
 
-    `Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<Task<TResponse>> fallbackFunc);`
-`}`
+    Task<TResponse?> GetOrSetAsync<TResponse>(string cacheTag, Func<Task<TResponse>> fallbackFunc);
+}
+```
 
-Criar **enums **na camada de **domain **dentro de **seedwork** com o nome **EnumCacheTag**
+## Criar **enums** na camada de **domain** dentro de **seedwork** com o nome **EnumCacheTag**
 
-**EnumCacheTag.cs**
+### EnumCacheTag.cs
 
-`public static class EnumCacheTags`
-`{`
-    `public static string FiapPrefix => "Fiap:";`
+```csharp
+public static class EnumCacheTags
+{
+    public static string FiapPrefix => "Fiap:";
 
-    `// Users`
-    `public static string UsersPrefix => $"{FiapPrefix}Users:";`
-    `public static string AllUsers => $"{UsersPrefix}All";`
-    `public static string UserId => $"{UsersPrefix}Id:";`
-`}`
+    // Users
+    public static string UsersPrefix => $"{FiapPrefix}Users:";
+    public static string AllUsers => $"{UsersPrefix}All";
+    public static string UserId(int id) => $"{UsersPrefix}Id:{id}";
 
-Obs.: Fazer para os demais caches também **games**, **promotions**.
+    // Games
+    public static string GamesPrefix => $"{FiapPrefix}Games:";
+    public static string AllGames => $"{GamesPrefix}All";
+    public static string GameId(int id) => $"{GamesPrefix}Id:{id}";
 
-Na camada de **application **deve usar o cache service no construtor do método e usar o nome da tag do cache na instância no início do método, a ideia é que todos os gets sejam cacheados e os métodos de **POST**, **PATCH **e **DELETE **invalidem as chaves e setem um novo valor.
+    // Promotions
+    public static string PromotionsPrefix => $"{FiapPrefix}Promotions:";
+    public static string AllPromotions => $"{PromotionsPrefix}All";
+    public static string PromotionId(int id) => $"{PromotionsPrefix}Id:{id}";
+}
+```
 
-**UserService.cs**
+## Na camada de **application** deve usar o cache service
 
-`public class UsersService(INotification notification, IUserRepository userRepository, IUnitOfWork unitOfWork, ICacheService cache, ILogger<UsersService> logger) : BaseService(notification), IUsersService`
-`{`
-    `private const string AllUsers = "all_users";`
+### UserService.cs - Exemplo de uso
 
-    `public Task<List<UserResponse>> GetAllAsync() => ExecuteAsync(async () =>`
-    `{`
-        `var cachedUsers = await cache.GetOrCreateAsync(AllUsers, async cancellationToken =>`
-        `{`
-            `logger.LogInformation("Cache miss for all users. Fetching from database.");`
-            `var users = await userRepository.GetAllAsync();`
-            `return users;`
-        `});`
+```csharp
+public class UsersService(INotification notification, IUserRepository userRepository, IUnitOfWork unitOfWork, ICacheService cache, ILogger<UsersService> logger) : BaseService(notification), IUsersService
+{
+    public Task<List<UserResponse>> GetAllAsync() => ExecuteAsync(async () =>
+    {
+        var cachedUsers = await cache.GetOrSetAsync(EnumCacheTags.AllUsers, async () =>
+        {
+            logger.LogInformation("Cache miss for all users. Fetching from database.");
+            var users = await userRepository.GetAllAsync();
+            return users;
+        });
         
-        `var allUsers = cachedUsers`
-            `.Select(user => (UserResponse)user)`
-            `.ToList();`
+        var allUsers = cachedUsers
+            .Select(user => (UserResponse)user)
+            .ToList();
             
-        `return allUsers;`
-    `});`
-`}`
+        return allUsers;
+    });
 
-OBS.: para o método **POST **usar   
-`            await cache.RemoveAsync(AllUsers);`
+    public Task<UserResponse> GetByIdAsync(int id) => ExecuteAsync(async () =>
+    {
+        var cacheKey = EnumCacheTags.UserId(id);
+        
+        var cachedUser = await cache.GetOrSetAsync(cacheKey, async () =>
+        {
+            logger.LogInformation("Cache miss for user {UserId}. Fetching from database.", id);
+            var user = await userRepository.GetByIdAsync(id);
+            return user;
+        });
 
-Para o método **PATCH**
+        if (cachedUser == null)
+        {
+            AddNotification("User not found");
+            return null;
+        }
 
-`            await cache.RemoveAsync(AllUsers);`  
-            `await cache.RemoveAsync(UserId(id));`
+        return (UserResponse)cachedUser;
+    });
 
+    public Task<UserResponse> CreateAsync(CreateUserRequest request) => ExecuteAsync(async () =>
+    {
+        // Lógica de criação...
+        var user = await userRepository.CreateAsync(newUser);
+        await unitOfWork.CommitAsync();
 
-Para o método **DELETE**
+        // Invalidar cache
+        await cache.RemoveAsync(EnumCacheTags.AllUsers);
 
-`   await cache.RemoveAsync(AllUsers);`   
-   `await cache.RemoveAsync(UserId(id));`
+        return (UserResponse)user;
+    });
 
-Para o método **GET by ID** Seguir exemplo na poc
+    public Task<UserResponse> UpdateAsync(int id, UpdateUserRequest request) => ExecuteAsync(async () =>
+    {
+        // Lógica de atualização...
+        var user = await userRepository.UpdateAsync(existingUser);
+        await unitOfWork.CommitAsync();
 
-` [HttpGet]`
-        `[Route("{id:int}")]`
-        `public async Task<ActionResult<Products>> GetProduct(int id)`
-        `{`
-            `var cacheKey = GetProductCacheKey(id);`
+        // Invalidar cache
+        await cache.RemoveAsync(EnumCacheTags.AllUsers);
+        await cache.RemoveAsync(EnumCacheTags.UserId(id));
 
-            `var cachedProduct = await cache.GetOrCreateAsync(cacheKey, async cancellationToken =>`
-            `{`
-                `logger.LogInformation("Cache miss for product {ProductId}. Fetching from database.", id);`
-                `var product = await context.Products.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);`
-                `return product;`
-            `});`
+        return (UserResponse)user;
+    });
 
-            `if (cachedProduct == null)`
-            `{`
-                `return NotFound("Product not found");`
-            `}`
+    public Task DeleteAsync(int id) => ExecuteAsync(async () =>
+    {
+        // Lógica de exclusão...
+        await userRepository.DeleteAsync(id);
+        await unitOfWork.CommitAsync();
 
-            `logger.LogInformation("Retrieved product {ProductId}", id);`
-            `return Ok(cachedProduct);`
-        `}`
+        // Invalidar cache
+        await cache.RemoveAsync(EnumCacheTags.AllUsers);
+        await cache.RemoveAsync(EnumCacheTags.UserId(id));
+    });
+}
+```
 
-**OBS.: o exemplo da poc não está 100% precisa ajustar conforme o primeiro **GET****
+## Para a injeção de dependência
 
-Para a injeção de dependência na camada **Fiap.Infra.CrossCutting.Ioc** na classe **NativeInjector.cs** criar a seguinte dependência
+Na camada **Fiap.Infra.CrossCutting.Ioc** na classe **NativeInjector.cs** criar as seguintes dependências:
 
-`services.AddSingleton<ICacheService, CacheService>();`
+```csharp
+public static void AddRedisDatabase(this IServiceCollection services, IConfiguration configuration)
+{
+    var connectionString = configuration.GetConnectionString("Redis");
+    
+    services.AddStackExchangeRedisCache(options =>
+    {
+        options.Configuration = connectionString;
+    });
 
-verificar se é possível colocar as configuração do banco cache dentro de um novo método para não poluir o Program.cs
+    services.AddSingleton<IConnectionMultiplexer>(provider =>
+    {
+        return ConnectionMultiplexer.Connect(connectionString);
+    });
 
-`        public static void AddRedisDatabase(this IServiceCollection services, IConfiguration configuration)`
+    services.AddHybridCache();
+    services.AddSingleton<ICacheService, CacheService>();
+}
+```
 
-e adicionar na classe **Program.cs**
+E adicionar na classe **Program.cs**:
 
-Corrigir os testes unitários que irão quebrar.
+```csharp
+builder.Services.AddRedisDatabase(builder.Configuration);
+```
 
-# Sugestão de quebra de atividades
+## Sugestão de quebra de atividades
 
-Criar abstração na camada de infra  
-Criar as tags do cache  
-Refatorar a application layer para todos os métodos  
-Adicionar as dependências na DI  
-Refatorar os testes unitários  
-
-
+1. Criar abstração na camada de infra  
+2. Criar as tags do cache  
+3. Refatorar a application layer para todos os métodos  
+4. Adicionar as dependências na DI  
+5. Refatorar os testes unitários
