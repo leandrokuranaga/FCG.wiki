@@ -169,6 +169,12 @@ E no cache service utilizar o serviço de resiliência
 
 Obs.: Necessário uso da biblioteca **Polly**
 
+Talvez precise usar esses pacotes  
+
+`<PackageReference Include="Polly" Version="7.2.4" />`
+`<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />`
+`<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.0" />`
+
 Sugestão de quebra
 
 Criar no native injector as dependências do banco postgresql e redis com os retries e adicionar a dependência na classe **Program.cs**
