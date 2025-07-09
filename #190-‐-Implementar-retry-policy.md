@@ -171,9 +171,9 @@ Obs.: Necessário uso da biblioteca **Polly**
 
 Talvez precise usar esses pacotes  
 
-`<PackageReference Include="Polly" Version="7.2.4" />`
-`<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />`
-`<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.0" />`
+`<PackageReference Include="Polly" Version="7.2.4" />`  
+`<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />`  
+`<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.0" />`  
 
 Sugestão de quebra
 
