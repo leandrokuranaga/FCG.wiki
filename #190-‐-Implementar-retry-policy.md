@@ -12,172 +12,187 @@ https://github.com/leandrokuranaga/fiap-back
 
 Para implementação do circuit breaker isso deve resolver 
 
-Para o postgresql
+## Para o PostgreSQL
 
-`// Program.cs`
-`var dbRetryPolicy = GetDatabaseRetryPolicy();`
-`var dbCircuitBreakerPolicy = GetDatabaseCircuitBreakerPolicy();`
+```csharp
+// Program.cs
+var dbRetryPolicy = GetDatabaseRetryPolicy();
+var dbCircuitBreakerPolicy = GetDatabaseCircuitBreakerPolicy();
 
-`builder.Services.AddDbContext<ApplicationDbContext>(options =>`
-`{`
-    `options.UseNpgsql(connectionString);`
-`});`
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseNpgsql(connectionString);
+});
 
-`// Registra as políticas para uso nos repositories`
-`builder.Services.AddSingleton(dbRetryPolicy);`
-`builder.Services.AddSingleton(dbCircuitBreakerPolicy);`
+// Registra as políticas para uso nos repositories
+builder.Services.AddSingleton(dbRetryPolicy);
+builder.Services.AddSingleton(dbCircuitBreakerPolicy);
 
-`static IAsyncPolicy GetDatabaseRetryPolicy()`
-`{`
-    `return Policy`
-        `.Handle<NpgsqlException>()`
-        `.Or<TimeoutException>()`
-        `.WaitAndRetryAsync(`
-            `retryCount: 3,`
-            `sleepDurationProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),`
-            `onRetry: (outcome, timespan, retryCount, context) =>`
-            `{`
-                `Console.WriteLine($"Database retry {retryCount} after {timespan}ms");`
-            `});`
-`}`
+static IAsyncPolicy GetDatabaseRetryPolicy()
+{
+    return Policy
+        .Handle<NpgsqlException>()
+        .Or<TimeoutException>()
+        .WaitAndRetryAsync(
+            retryCount: 3,
+            sleepDurationProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+            onRetry: (outcome, timespan, retryCount, context) =>
+            {
+                Console.WriteLine($"Database retry {retryCount} after {timespan}ms");
+            });
+}
 
-`static IAsyncPolicy GetDatabaseCircuitBreakerPolicy()`
-`{`
-    `return Policy`
-        `.Handle<NpgsqlException>()`
-        `.Or<TimeoutException>()`
-        `.CircuitBreakerAsync(`
-            `exceptionsAllowedBeforeBreaking: 3,`
-            `durationOfBreak: TimeSpan.FromSeconds(30),`
-            `onBreak: (exception, duration) =>`
-            `{`
-                `Console.WriteLine($"Database circuit breaker opened for {duration}");`
-            `},`
-            `onReset: () =>`
-            `{`
-                `Console.WriteLine("Database circuit breaker reset");`
-            `});`
-`}`
+static IAsyncPolicy GetDatabaseCircuitBreakerPolicy()
+{
+    return Policy
+        .Handle<NpgsqlException>()
+        .Or<TimeoutException>()
+        .CircuitBreakerAsync(
+            exceptionsAllowedBeforeBreaking: 3,
+            durationOfBreak: TimeSpan.FromSeconds(30),
+            onBreak: (exception, duration) =>
+            {
+                Console.WriteLine($"Database circuit breaker opened for {duration}");
+            },
+            onReset: () =>
+            {
+                Console.WriteLine("Database circuit breaker reset");
+            });
+}
+```
 
-Verificar a possibilidade de usar o NativeInjector.cs com algum método do tipo        
- 
-`public static void AddDatabase(this IServiceCollection services, IConfiguration configuration) { }`
+Verificar a possibilidade de usar o NativeInjector.cs com algum método do tipo:
 
-Talvez precise ajustar os repositories também talves o baseRepository ja funcione? precisa testar
+```csharp
+public static void AddDatabase(this IServiceCollection services, IConfiguration configuration) { }
+```
 
-`public class UserRepository : IUserRepository`
-`{`
-    `private readonly ApplicationDbContext _context;`
-    `private readonly IAsyncPolicy _retryPolicy;`
-    `private readonly IAsyncPolicy _circuitBreakerPolicy;`
+Talvez precise ajustar os repositories também talvez o baseRepository já funcione? precisa testar
 
-    `public UserRepository(ApplicationDbContext context, `
-                         `IAsyncPolicy retryPolicy, `
-                         `IAsyncPolicy circuitBreakerPolicy)`
-    `{`
-        `_context = context;`
-        `_retryPolicy = retryPolicy;`
-        `_circuitBreakerPolicy = circuitBreakerPolicy;`
-    `}`
+```csharp
+public class UserRepository : IUserRepository
+{
+    private readonly ApplicationDbContext _context;
+    private readonly IAsyncPolicy _retryPolicy;
+    private readonly IAsyncPolicy _circuitBreakerPolicy;
 
-    `public async Task<List<User>> GetAllAsync()`
-    `{`
-        `var combinedPolicy = Policy.WrapAsync(_retryPolicy, _circuitBreakerPolicy);`
+    public UserRepository(ApplicationDbContext context, 
+                         IAsyncPolicy retryPolicy, 
+                         IAsyncPolicy circuitBreakerPolicy)
+    {
+        _context = context;
+        _retryPolicy = retryPolicy;
+        _circuitBreakerPolicy = circuitBreakerPolicy;
+    }
+
+    public async Task<List<User>> GetAllAsync()
+    {
+        var combinedPolicy = Policy.WrapAsync(_retryPolicy, _circuitBreakerPolicy);
         
-        `return await combinedPolicy.ExecuteAsync(async () =>`
-        `{`
-            `return await _context.Users.ToListAsync();`
-        `});`
-    `}`
-`}`
+        return await combinedPolicy.ExecuteAsync(async () =>
+        {
+            return await _context.Users.ToListAsync();
+        });
+    }
+}
+```
 
-E para o redis 
+## Para o Redis
 
+```csharp
+// Program.cs
+var redisRetryPolicy = GetRedisRetryPolicy();
+var redisCircuitBreakerPolicy = GetRedisCircuitBreakerPolicy();
 
-`// Program.cs`
-`var redisRetryPolicy = GetRedisRetryPolicy();`
-`var redisCircuitBreakerPolicy = GetRedisCircuitBreakerPolicy();`
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = redisConnectionString;
+});
 
-`builder.Services.AddStackExchangeRedisCache(options =>`
-`{`
-    `options.Configuration = redisConnectionString;`
-`});`
+// Registra as políticas para o cache service
+builder.Services.AddSingleton("RedisRetryPolicy", redisRetryPolicy);
+builder.Services.AddSingleton("RedisCircuitBreakerPolicy", redisCircuitBreakerPolicy);
 
-`// Registra as políticas para o cache service`
-`builder.Services.AddSingleton("RedisRetryPolicy", redisRetryPolicy);`
-`builder.Services.AddSingleton("RedisCircuitBreakerPolicy", redisCircuitBreakerPolicy);`
+static IAsyncPolicy GetRedisRetryPolicy()
+{
+    return Policy
+        .Handle<RedisException>()
+        .Or<TimeoutException>()
+        .WaitAndRetryAsync(
+            retryCount: 2,
+            sleepDurationProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)));
+}
 
-`static IAsyncPolicy GetRedisRetryPolicy()`
-`{`
-    `return Policy`
-        `.Handle<RedisException>()`
-        `.Or<TimeoutException>()`
-        `.WaitAndRetryAsync(`
-            `retryCount: 2,`
-            `sleepDurationProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)));`
-`}`
+static IAsyncPolicy GetRedisCircuitBreakerPolicy()
+{
+    return Policy
+        .Handle<RedisException>()
+        .Or<TimeoutException>()
+        .CircuitBreakerAsync(
+            exceptionsAllowedBeforeBreaking: 3,
+            durationOfBreak: TimeSpan.FromSeconds(15));
+}
+```
 
-`static IAsyncPolicy GetRedisCircuitBreakerPolicy()`
-`{`
-    `return Policy`
-        `.Handle<RedisException>()`
-        `.Or<TimeoutException>()`
-        `.CircuitBreakerAsync(`
-            `exceptionsAllowedBeforeBreaking: 3,`
-            `durationOfBreak: TimeSpan.FromSeconds(15));`
-`}`
+Tentar colocar na classe NativeInjector.cs com o seguinte nome:
 
-Tentar colocar na classe NativeInjector.cs com o seguinte nome
+```csharp
+public static void AddRedis(this IServiceCollection services, IConfiguration configuration) { }
+```
 
-`public static void AddRedis(this IServiceCollection services, IConfiguration configuration) { }`
+E no cache service utilizar o serviço de resiliência:
 
-E no cache service utilizar o serviço de resiliência
+```csharp
+public class CacheService : ICacheService
+{
+    private readonly IDistributedCache _cache;
+    private readonly IAsyncPolicy _retryPolicy;
+    private readonly IAsyncPolicy _circuitBreakerPolicy;
 
-`public class CacheService : ICacheService`
-`{`
-    `private readonly IDistributedCache _cache;`
-    `private readonly IAsyncPolicy _retryPolicy;`
-    `private readonly IAsyncPolicy _circuitBreakerPolicy;`
+    public CacheService(IDistributedCache cache,
+                       [FromKeyedServices("RedisRetryPolicy")] IAsyncPolicy retryPolicy,
+                       [FromKeyedServices("RedisCircuitBreakerPolicy")] IAsyncPolicy circuitBreakerPolicy)
+    {
+        _cache = cache;
+        _retryPolicy = retryPolicy;
+        _circuitBreakerPolicy = circuitBreakerPolicy;
+    }
 
-    `public CacheService(IDistributedCache cache,`
-                       `[FromKeyedServices("RedisRetryPolicy")] IAsyncPolicy retryPolicy,`
-                       `[FromKeyedServices("RedisCircuitBreakerPolicy")] IAsyncPolicy circuitBreakerPolicy)`
-    `{`
-        `_cache = cache;`
-        `_retryPolicy = retryPolicy;`
-        `_circuitBreakerPolicy = circuitBreakerPolicy;`
-    `}`
-
-    `public async Task<T> GetOrCreateAsync<T>(string key, Func<CancellationToken, Task<T>> factory)`
-    `{`
-        `var combinedPolicy = Policy.WrapAsync(_retryPolicy, _circuitBreakerPolicy);`
+    public async Task<T> GetOrCreateAsync<T>(string key, Func<CancellationToken, Task<T>> factory)
+    {
+        var combinedPolicy = Policy.WrapAsync(_retryPolicy, _circuitBreakerPolicy);
         
-        `return await combinedPolicy.ExecuteAsync(async () =>`
-        `{`
-            `var cachedValue = await _cache.GetStringAsync(key);`
-            `if (cachedValue != null)`
-            `{`
-                `return JsonSerializer.Deserialize<T>(cachedValue);`
-            `}`
+        return await combinedPolicy.ExecuteAsync(async () =>
+        {
+            var cachedValue = await _cache.GetStringAsync(key);
+            if (cachedValue != null)
+            {
+                return JsonSerializer.Deserialize<T>(cachedValue);
+            }
 
-            `var result = await factory(CancellationToken.None);`
-            `await _cache.SetStringAsync(key, JsonSerializer.Serialize(result));`
-            `return result;`
-        `});`
-    `}`
-`}`
+            var result = await factory(CancellationToken.None);
+            await _cache.SetStringAsync(key, JsonSerializer.Serialize(result));
+            return result;
+        });
+    }
+}
+```
 
-Obs.: Necessário uso da biblioteca **Polly**
+## Dependências
 
-Talvez precise usar esses pacotes  
+**Obs.:** Necessário uso da biblioteca **Polly**
 
-`<PackageReference Include="Polly" Version="7.2.4" />`  
-`<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />`  
-`<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.0" />`  
+Talvez precise usar esses pacotes:
 
-Sugestão de quebra
+```xml
+<PackageReference Include="Polly" Version="7.2.4" />
+<PackageReference Include="Polly.Extensions.Http" Version="3.0.0" />
+<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.0" />
+```
 
-Criar no native injector as dependências do banco postgresql e redis com os retries e adicionar a dependência na classe **Program.cs**
-Refatorar o repositório  
-Refatorar a classe **CacheService.cs**  
-Verificar se os testes rodam normais, caso contrário refatorar
+## Sugestão de quebra
+
+- Criar no native injector as dependências do banco postgresql e redis com os retries e adicionar a dependência na classe **Program.cs**
+- Refatorar o repositório  
+- Refatorar a classe **CacheService.cs**  
+- Verificar se os testes rodam normais, caso contrário refatorar
