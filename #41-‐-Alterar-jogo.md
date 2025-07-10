@@ -14,7 +14,7 @@ Criar controller na camada de API na GamesController.cs para editar jogo
 
 Obs.: Não esquecer da autenticação documentação no swagger e os atributos principais
 
-`[HttpPatch("{id:int:min(1)}")]`
+`[HttpPatch("{id:int:min(1)}")]`   
 `[Authorize(Roles = "Admin")]`
 
 Na camada de application fazer a validação do corpo da requisição, invalidar o cache como na [história](https://github.com/leandrokuranaga/fiap-back/wiki/%23189-%E2%80%90-%5BFeature%5D-%E2%80%90-Implementar-hybrid-cache-no-projeto) e adicionar os notification corretos.
