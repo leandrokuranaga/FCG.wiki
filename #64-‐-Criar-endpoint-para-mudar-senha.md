@@ -20,12 +20,14 @@ Obs.: Não esquecer da autenticação documentação no swagger e os atributos p
 Na camada de application fazer a validação do corpo da requisição, 
 Fazer o usuário utilizar a senha antiga e a senha nova que ele irá querer
 
-`{  `
-   `"email":"fulano@hotmail.com",  `
-   `"oldPassword": "xyz",  `
-   `"newPassword": "yxz",  `
-   `"PasswordConfirmation": "yxz"  `
-`}`
+```json
+{
+  "email": "fulano@hotmail.com",
+  "oldPassword": "xyz",
+  "newPassword": "yxz",
+  "passwordConfirmation": "yxz"
+}
+``` 
 
 Conferir se a senha nova e a confirmação batem,
 
