@@ -23,6 +23,6 @@ Validar os testes unitários
 
 # Sugestão de quebra de atividades
 
-1.Criar controller com corpo da requisição annotations e documentar o swagger
-2.Criar a camada de application validando o corpo, invalidar o cache e adicionar as notificações corretas.
-3.Validar os testes unitários e corrigir
+1.Criar controller com corpo da requisição annotations e documentar o swagger  
+2.Criar a camada de application validando o corpo, invalidar o cache e adicionar as notificações corretas.  
+3.Validar os testes unitários e corrigir  
