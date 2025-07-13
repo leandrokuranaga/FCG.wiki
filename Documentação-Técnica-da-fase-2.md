@@ -45,5 +45,5 @@ A implantação e o gerenciamento dos contêineres na nuvem são realizados de f
       * **Redis**
       * **PostgreSQL**
 
-Acesse abaixo para saber mais sobre a observabilidade da aplicação
+Acesse abaixo para saber mais sobre a observabilidade da aplicação  
 [Observabilidade](Observabilidade)
