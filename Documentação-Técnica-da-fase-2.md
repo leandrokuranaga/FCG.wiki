@@ -1,3 +1,5 @@
+Acesse abaixo para saber mais sobre performance e resiliência da aplicação
+
 [Performance e Resiliência](🚀-Performance-e-Resiliência)
 
 ## 🔄 CI/CD - Integração e Entrega Contínua
@@ -43,4 +45,5 @@ A implantação e o gerenciamento dos contêineres na nuvem são realizados de f
       * **Redis**
       * **PostgreSQL**
 
+Acesse abaixo para saber mais sobre a observabilidade da aplicação
 [Observabilidade](Observabilidade)
