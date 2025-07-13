@@ -616,7 +616,3 @@ Aplicação .NET → Prometheus (Métricas)
                       ↓
                    Grafana (Visualização)
 ```
-
----
-
-💡 **Dica:** Configure o Grafana por último para integrar todas as fontes de dados!
