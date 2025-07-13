@@ -1,5 +1,3 @@
-## 🚀 Performance e Resiliência
-
 Para garantir um sistema robusto e de alta performance, implementamos as seguintes estratégias:
 
 * **Cache Híbrido**: Adotamos um sistema de cache híbrido que integra **cache em memória** com **cache distribuído (Redis)**. Essa arquitetura, inspirada no conceito "HybridCache", otimiza significativamente o acesso aos dados e reduz a carga sobre o banco de dados, elevando a agilidade do sistema.
