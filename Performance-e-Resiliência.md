@@ -3,20 +3,25 @@
 Para garantir um sistema robusto e de alta performance, implementamos as seguintes estratégias:
 
 * **Cache Híbrido**: Adotamos um sistema de cache híbrido que integra **cache em memória** com **cache distribuído (Redis)**. Essa arquitetura, inspirada no conceito "HybridCache", otimiza significativamente o acesso aos dados e reduz a carga sobre o banco de dados, elevando a agilidade do sistema.
+<img width="1005" height="414" alt="image" src="https://github.com/user-attachments/assets/e0132f39-d601-4ae7-b992-93ab8296b8db" />     
 
-    ![Hybrid cache](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/285jnhjmzwqxlv6rvbz6-1.webp)
-    *Fonte: [https://dev.to/dorinandreidragan/hybridcache-redis-cache-smarter-not-harder-for-aspnet-apis-48cb](https://dev.to/dorinandreidragan/hybridcache-redis-cache-smarter-not-harder-for-aspnet-apis-48cb)*
 
-    Para facilitar o uso e gerenciamento do cache na camada de aplicação, foi criada uma abstração (`CacheService` e `ICacheService`). As estratégias de invalidação e cache são as seguintes:
+Fonte: https://dev.to/dorinandreidragan/hybridcache-redis-cache-smarter-not-harder-for-aspnet-apis-48cb
+
+Para facilitar o uso e gerenciamento do cache na camada de aplicação, foi criada uma abstração (`CacheService` e `ICacheService`). As estratégias de invalidação e cache são as seguintes:
     * **Invalidadores**:
         * Chamadas **POST**: Invalidam todas as chaves associadas à consulta "GET ALL".
         * Chamadas **PATCH** e **DELETE**: Invalidam tanto a chave "GET ALL" quanto a chave "GET BY ID" correspondente.
     * **Cache de Consultas**:
         * Consultas **GET ALL** e **GET BY ID** são cacheadas para acesso rápido.
 
-    A configuração do Redis e do HybridCache foi realizada conforme o trecho de código abaixo:
+A configuração do Redis e do HybridCache foi realizada conforme o trecho de código abaixo:
 
-    ```csharp
+
+
+
+
+```csharp
     public static void AddRedisDatabase(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("Redis");
@@ -47,7 +52,7 @@ Para garantir um sistema robusto e de alta performance, implementamos as seguint
         });
         services.AddSingleton<ICacheService, CacheService.CacheService>();
     }
-    ```
+```
 
 * **Políticas de Retry**: Para aumentar a resiliência do sistema, adicionamos **políticas de retry** para operações de banco de dados e comunicação com o Redis. Isso assegura que falhas transitórias de conexão não comprometam a disponibilidade e a estabilidade do serviço.
 
