@@ -1,1 +1,3 @@
-![Tech Challenge - FCG - Grupo 6(4)](https://github.com/user-attachments/assets/47d2c6f0-1156-4d59-aef0-6dd59a3c4734)
+
+<img width="1014" height="984" alt="image" src="https://github.com/user-attachments/assets/20fdca8f-3936-4570-a39e-4cfbe5c4b51c" />
+
