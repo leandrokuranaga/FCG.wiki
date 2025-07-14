@@ -1,3 +1,11 @@
+## Arquitetura
+
+Acesse abaixo para saber mais sobre a Arquitetura
+
+[Arquitetura](Arquitetura)
+
+## Performance e Resiliência
+
 Acesse abaixo para saber mais sobre performance e resiliência da aplicação
 
 [Performance e Resiliência](🚀-Performance-e-Resiliência)
@@ -45,5 +53,9 @@ A implantação e o gerenciamento dos contêineres na nuvem são realizados de f
       * **Redis**
       * **PostgreSQL**
 
+## Observabilidade
+
 Acesse abaixo para saber mais sobre a observabilidade da aplicação  
+
+
 [Observabilidade](Observabilidade)
