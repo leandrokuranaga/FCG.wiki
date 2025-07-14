@@ -36,7 +36,7 @@ O aplicativo foi completamente **conteinerizado utilizando Docker**, garantindo 
 A implantação e o gerenciamento dos contêineres na nuvem são realizados de forma eficiente através do **Amazon ECS (Elastic Container Service)**.
 
   * **Orquestração em Nuvem**: Utilizamos o **AWS ECS** para orquestrar e escalar nossos serviços conteinerizados.
-  * **Configuração do Cluster**: A configuração do cluster ECS e dos serviços é definida através de um arquivo `docker-compose.yml`, que pode ser encontrado no [Repositório Fiap.Api - docker-compose.yml](https://www.google.com/search?q=https://github.com/leandrokuranaga/fiap-back/blob/main/docker-compose.yml).
+  * **Configuração do Cluster**: A configuração do cluster ECS e dos serviços é definida através de um arquivo `docker-compose.yml`, que pode ser encontrado no [Repositório Fiap.Api - docker-compose.yml](https://github.com/leandrokuranaga/fiap-back/blob/main/docker-compose.yml).
   * **Serviços Implantados**: Os seguintes serviços estão hospedados em uma instância EC2 dentro do nosso cluster ECS:
       * **Grafana**
       * **Loki**
