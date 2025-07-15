@@ -616,3 +616,106 @@ Aplicação .NET → Prometheus (Métricas)
                       ↓
                    Grafana (Visualização)
 ```
+
+# 📊 Configuração do Grafana para Observabilidade do projeto
+Essa seção do documento detalha o processo de configuração do Grafana para a monitorização completa da nossa aplicação, cobrindo desde a configuração inicial até a criação de dashboards e alertas.
+
+## ⚙️ Criação dos Dashboards Customizados
+Foram criados cinco rows principais, cada um contendo dashboards com objetivos distintos:
+
+## 🔍 Dashboards de Análise Detalhada
+Esses são nossos dashboards "caixa de ferramentas", usado para investigações profundas quando um problema é detectado. Eles são divididos nas seguintes seções:
+
+### 🖥️ Seção de Infraestrutura:
+
+##### - Uso de CPU (%):
+Monitora o coração da aplicação. Picos inesperados aqui podem indicar loops infinitos ou operações ineficientes.
+
+##### - Uso de Memória (Heap): 
+Acompanha o "sopro de vida" da aplicação .NET. O padrão de "dente de serra" é saudável; um aumento contínuo do "piso" do gráfico é o sinal clássico de um vazamento de memória.
+
+##### - Picos Instantâneos de CPU (Núcleos): 
+Monitora picos inesperados, ideal para diagnosticar "engasgos" ou lentidões súbitas na aplicação, mostrando o consumo máximo de núcleos que a aplicação atinge.
+
+### 🌐 Seção de Aplicação (HTTP):
+
+##### - Total de Requisições por Método:
+Contagem total de requisições nos últimos 30 minutos, separadas por método HTTP. Ideal para comparar o volume de cada tipo de operação.
+
+##### - Latência p95 por Endpoint: 
+A métrica mais importante para a experiência do usuário. Ela responde: "Como os 5% dos meus usuários mais azarados estão sentindo a performance de cada rota?".
+
+##### - Requisições Ativas (Total):
+Mostra o número total de requisições sendo processadas simultaneamente. Um valor alto e sustentado pode indicar um gargalo ou lentidão na aplicação.
+
+##### - Taxa de Requisições (req/s): 
+Mostra a média de requisições por segundo (req/s) que a aplicação está recebendo. É o principal indicador do volume de tráfego.
+
+##### - Requests por método: 
+Visualiza a proporção de cada tipo de método HTTP usado.
+
+##### - Tempo Médio de Resposta por Endpoint: 
+Exibe o tempo médio de resposta de todas as requisições HTTP da API.
+
+## 📋 Dashboards de Visão Geral da Aplicação
+
+Esses dashboards mostram o estado geral da Aplicação, onde podemos acompanhar logs e ver os traces.
+
+### 📜 Seção de Logs e erros
+
+##### - Logs da Aplicação:
+Exibe os logs contendo informações sobre as requisições, filtrados e formatados para clareza.
+
+##### - Logs de Erros: 
+Um painel dedicado que mostra apenas logs de Error, Critical ou Fatal.
+
+##### - Taxa de Erro do Servidor (%):
+Mostra a porcentagem de falhas internas (erros 5xx). É um indicador direto da estabilidade do nosso código.
+
+### 🔍 Seção de Traces:
+
+##### - Busca de Traces: 
+Permite visualizar a jornada completa de cada tipo de requisição, desde o momento em que ela chega até a resposta, incluindo chamadas a bancos de dados e outros serviços.
+
+## 🩺 Dashboards de Visão Geral da Saúde da aplicação
+Inspirado em Health Maps, esses dashboards mostram o estado geral do sistema.
+
+### 🟢 Saúde da Aplicação
+
+Um painel "Stat" que consolida métricas críticas (erros, latência, CPU) em um único status: HEALTHY, WARNING ou CRITICAL.
+
+### 🟡 Saúde da Instância
+Um painel dinâmico que se repete para cada instância da aplicação, mostrando seu status de disponibilidade (ONLINE/OFFLINE).
+
+## 🚨 Configuração de Alertas
+
+Para garantir que sejamos notificados de problemas antes que eles impactem um grande número de usuários, foi configurado um sistema de alertas completo e inteligente.
+
+### ⚠️ Regras de Alerta Criadas
+Foram criadas regras específicas para os alertas mais críticos:
+
+🚨 Uso de CPU Elevado
+
+🚨 Possível Vazamento de Memória
+
+🚨 Latência p95 Alta
+
+🚨 Taxa de Erros 5xx Elevada
+
+
+### 🔔 Canal de Notificação
+Um Contact Point foi configurado para enviar todas as notificações para um canal dedicado no Discord, centralizando a comunicação de incidentes.
+
+### 📋 Modelo de Mensagem Padrão
+Usamos um modelo para os alertas ficarem mais legíveis e consistentes, abaixo um exemplo:
+```bash
+### 🔴 ALERTA DISPARADO:   Latência p95 por Endpoint (ms)    > Resumo: Latência elevada na aplicação [no value] > Descrição: A latência p95 na instância [no value] está acima do limiar. Valor atual: 84.00ms.  ---  Detalhes do Alerta:  • alertname: Latência p95 por Endpoint (ms)  • grafana_folder: System_alerts   Links Rápidos: • Ver Painel do Grafana • Silenciar este Alerta,
+```
+````bash
+### ✅ ALERTA RESOLVIDO: Latência p95 por Endpoint (ms)    > Resumo: Latência elevada na aplicação [no value] > Descrição: A latência p95 na instância [no value] está acima do limiar. Valor atual: 16.83ms.  ---  Detalhes do Alerta:  • alertname: Latência p95 por Endpoint (ms)  • grafana_folder: System_alerts   Links Rápidos: • Ver Painel do Grafana • Silenciar este Alerta
+````
+
+## ✅ Conclusão
+Com estes passos, a configuração do Grafana deixa de ser apenas um conjunto de gráficos para se tornar uma verdadeira plataforma de observabilidade.
+
+Agora, a equipe tem a capacidade não só de ver o que está acontecendo em tempo real, mas também de investigar profundamente as causas dos problemas, tomar decisões baseadas em dados e, o mais importante, garantir uma aplicação mais estável e confiável para os usuários.
