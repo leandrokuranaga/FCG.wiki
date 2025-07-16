@@ -125,7 +125,7 @@ http://localhost:16686
 1. **Execute sua aplicação**
 2. **Faça uma requisição qualquer** (GET, POST, etc.)
 3. **Acesse o Jaeger UI**
-4. **Selecione o serviço** `Fiap-Docker-Test`
+4. **Selecione o serviço** `Fiap`
 5. **Clique em "Find Traces"**
 
 ## 📊 7. Verificando os Traces
