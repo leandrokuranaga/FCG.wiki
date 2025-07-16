@@ -3,7 +3,7 @@
 O projeto **FIAP Cloud Games** está hospedado na **Amazon Web Services (AWS)** com uma arquitetura moderna, automatizada e altamente escalável. Esta estrutura foi pensada para garantir **alta disponibilidade, resiliência, segurança e facilidade de manutenção**.
 
 <img alt="image" src="https://github.com/user-attachments/assets/20fdca8f-3936-4570-a39e-4cfbe5c4b51c" />
----
+
 
 ## 🌎 Região de Implantação
 
