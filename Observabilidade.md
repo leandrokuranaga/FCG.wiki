@@ -60,7 +60,7 @@ Adicione o seguinte código no seu arquivo `Program.cs`:
 // Configuração do Distributed Tracing com Jaeger
 var serviceConfig = builder.Configuration.GetSection("DistributedTracing");
 var jaegerConfig = serviceConfig.GetSection("Jaeger");
-var serviceName = jaegerConfig.GetValue<string>("ServiceName") ?? "Fiap-Docker-Test";
+var serviceName = jaegerConfig.GetValue<string>("ServiceName") ?? "Fiap";
 
 builder.Services.AddOpenTelemetry()
     .WithTracing(tracing => tracing
@@ -96,7 +96,7 @@ Adicione a configuração do Jaeger no seu `appsettings.json`:
 {
   "DistributedTracing": {
     "Jaeger": {
-      "ServiceName": "Fiap-Docker-Test",
+      "ServiceName": "Fiap",
       "Host": "localhost",
       "Port": 6831,
       "Endpoint": "http://localhost:14268/api/traces"
@@ -186,7 +186,7 @@ global:
 scrape_configs:
   - job_name: 'dotnet-app'
     static_configs:
-      - targets: ['host.docker.internal:8080']
+      - targets: ['app:8080']
     metrics_path: '/metrics'
     scrape_interval: 10s
 ```
@@ -368,7 +368,7 @@ Log.Logger = new LoggerConfiguration()
     .Enrich.WithEnvironmentName()
     .Enrich.WithMachineName()
     .Enrich.WithProcessId()
-    .Enrich.WithProperty("Application", "Fiap-Docker-Test")
+    .Enrich.WithProperty("Application", "Fiap")
     .WriteTo.Console()
     .WriteTo.GrafanaLoki(
         uri: lokiUri,
