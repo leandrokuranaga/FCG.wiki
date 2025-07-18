@@ -32,13 +32,16 @@ Este projeto é a base para as próximas fases, que incluirão matchmaking e ger
 ## 🧠 Visão Técnica
 
 - Linguagem principal: **C# (.NET 8)**
-- Banco de dados: **PostgreSQL**
+- Banco de dados: **PostgreSQL e Redis (Hybrid cache)**
 - Autenticação: **JWT (Token-Based)**
 - Padrões adotados:
   - **Clean Architecture**
   - **GitFlow com PRs**
   - **Conventional Commits**
-- Deploy local com Docker (em andamento)
+- Deploy na AWS (ECS, Load Balancer, EC2)
+- Observabilidade (Open telemetry, Jaeger, Loki, Prometheus, Grafana)
+- Imagem no Dockerhub
+- CI/CD Github Actions
 
 ---
 
