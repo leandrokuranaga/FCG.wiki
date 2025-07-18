@@ -53,7 +53,7 @@ A modelagem e o fluxo do sistema foram desenhados de forma colaborativa usando o
 
 ---
 
-> Para detalhes sobre o processo de contribuição e Pull Requests, acesse o documento 📄 Guia de Contribuição.
+> Para detalhes sobre o processo de contribuição e Pull Requests, acesse o documento 📄 [Guia de Contribuição](Guia-de-Contribuição).
 
 ---
 
