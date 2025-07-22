@@ -714,8 +714,7 @@ Usamos um modelo para os alertas ficarem mais legíveis e consistentes, abaixo u
 ````bash
 ### ✅ ALERTA RESOLVIDO: Latência p95 por Endpoint (ms)    > Resumo: Latência elevada na aplicação [no value] > Descrição: A latência p95 na instância [no value] está acima do limiar. Valor atual: 16.83ms.  ---  Detalhes do Alerta:  • alertname: Latência p95 por Endpoint (ms)  • grafana_folder: System_alerts   Links Rápidos: • Ver Painel do Grafana • Silenciar este Alerta
 ````
+A imagem abaixo demonstra como ficaria configurado os alertas no nosso servidor no discord caso alguma trigger fosse disparada.
 
-## ✅ Conclusão
-Com estes passos, a configuração do Grafana deixa de ser apenas um conjunto de gráficos para se tornar uma verdadeira plataforma de observabilidade.
+<img width="2221" height="1347" alt="image" src="https://github.com/user-attachments/assets/7d65a34f-0130-47aa-822f-9141ad802e59" />
 
-Agora, a equipe tem a capacidade não só de ver o que está acontecendo em tempo real, mas também de investigar profundamente as causas dos problemas, tomar decisões baseadas em dados e, o mais importante, garantir uma aplicação mais estável e confiável para os usuários.
