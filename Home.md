@@ -2,6 +2,8 @@
 
 Bem-vindo à wiki oficial do projeto **FIAP Cloud Games (FCG)**, desenvolvido como parte do **Tech Challenge da FIAP – Fase 1 e 2**. Aqui você encontrará todas as informações essenciais sobre o escopo, integrantes, tecnologias utilizadas, visão do sistema e o andamento do projeto.
 
+[Veja a documentação dos endpoints](https://bump.sh/fiap-fcg/doc/fiap-cloud-games/)
+
 ---
 
 ## 📘 Sobre o Projeto
