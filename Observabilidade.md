@@ -716,5 +716,5 @@ Usamos um modelo para os alertas ficarem mais legíveis e consistentes, abaixo u
 ````
 A imagem abaixo demonstra como ficaria configurado os alertas no nosso servidor no discord caso alguma trigger fosse disparada.
 
-<img width="2221" height="1347" alt="image" src="https://github.com/user-attachments/assets/7d65a34f-0130-47aa-822f-9141ad802e59" />
+<img width="1587" height="1002" alt="image" src="https://github.com/user-attachments/assets/301964ca-53cf-4700-b74a-ce0c21dd8563" />
 
