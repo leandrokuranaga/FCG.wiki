@@ -125,6 +125,8 @@ hotfix/1.0.1 ----> main (tag v1.0.1)
 
 ## Padrão de commits
 
+Obs.: Necessário setar a chave GPG para fazer commits [GPG](Criar-chave-GPG-e-assinar-commits-digitalmente)
+
 ### Estrutura:
 ```
 tipo(escopo): mensagem curta
