@@ -84,5 +84,36 @@ Criar uma pasta Application com ApplicationTests.cs
 
 
 
+public class ApplicationTests : BaseTest
+{
+ [Fact]
+public void Validator_ShouldHave_NameEndingWith_Validator()
+{
+ var result = Types.InAssembly(ApplicationAssembly)
+  .That()
+  .Inherit(typeof(AbstractValidator<>))
+  .Should()
+  .HaveNameEndingWith("Validator")
+  .GetResult();
+
+  result.IsSuccessful.Should().BeTrue();
+}
+
+[Fact]
+public void Validator_Should_NotBePublic()
+{
+ var result = Types.InAssembly(ApplicationAssembly)
+  .That()
+  .Inherit(typeof(AbstractValidator<>))
+  .Should()
+  .NotBePublic()
+  .GetResult();
+
+  result.IsSuccessful.Should().BeTrue();
+}
+
+}
+
+
 
 
