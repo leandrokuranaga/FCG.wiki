@@ -33,6 +33,7 @@ O FCG é uma plataforma fictícia que simula uma **loja de jogos digitais integr
 | **Payment Service** | [Fiap-Payment](https://github.com/leandrokuranaga/Fiap-Payment) | Processamento de pagamentos via Stripe |
 | **CRM Service** | [Fiap-CRM](https://github.com/leandrokuranaga/Fiap-CRM) | Gestão de usuários e biblioteca pessoal |
 | **API Gateway** | [Fiap-Proxy](https://github.com/leandrokuranaga/Fiap-Proxy) | Roteamento, autenticação e rate limiting |
+| **Events Service** | [Fiap-Events](https://github.com/leandrokuranaga/Fiap-Events) | Processamento de eventos e notificações por email |
 
 ### 🌐 Comunicação entre Serviços
 - **Mensageria Assíncrona**: Amazon SQS para eventos de domínio
@@ -79,6 +80,10 @@ O FCG é uma plataforma fictícia que simula uma **loja de jogos digitais integr
 - **Amazon SQS**: Mensageria assíncrona
 - **Webhooks**: Eventos em tempo real
 - **Brevo**: Envio de email
+
+### Serverless
+- **AWS Lambda**: Function para processamento de eventos
+- **Amazon SQS**: Triggers para execução de functions
 
 ### DevOps e CI/CD
 - **Docker**: Containerização
