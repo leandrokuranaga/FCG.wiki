@@ -2,7 +2,7 @@
 
 Esta página documenta a arquitetura completa do projeto FIAP Cloud Games, que evoluiu de um monolito para uma arquitetura de microserviços moderna na AWS.
 
-<img width="3210" height="2208" alt="FCG-AWS" src="https://github.com/user-attachments/assets/e7880263-b789-45f8-b6f8-953749944ac6" />
+<img alt="FCG-AWS" src="https://github.com/user-attachments/assets/e7880263-b789-45f8-b6f8-953749944ac6" />
 
 ---
 
@@ -288,11 +288,11 @@ graph LR
 
 ## 📚 Documentação Adicional
 
-- [📊 Dashboards Grafana](Dashboards-Grafana)
-- [🔒 Guia de Segurança](Seguranca)
-- [📈 Métricas e SLIs](Metricas-SLIs)
-- [🚨 Runbook de Incidentes](Runbook-Incidentes)
-- [🔄 Fluxos de Deploy](Fluxos-Deploy)
+- [📊 Dashboards Grafana](Dashboards-Grafana)   TODO*
+- [🔒 Guia de Segurança](Seguranca) TODO*
+- [📈 Métricas e SLIs](Metricas-SLIs) TODO*
+- [🚨 Runbook de Incidentes](Runbook-Incidentes) TODO*
+- [🔄 Fluxos de Deploy](Fluxos-Deploy) TODO*
 
 
 ## 🔗 Referências
@@ -307,8 +307,3 @@ graph LR
 - [Jaeger](https://jaeger-docs.readthedocs.io/en/latest/)
 
 ---
-
-
-
-
-
