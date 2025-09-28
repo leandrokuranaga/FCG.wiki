@@ -270,33 +270,6 @@ graph LR
 - **Resource Usage**: CPU > 80%, Memory > 85%
 - **Failed Payments**: > 5% de falhas
 
----
-
-## 🛡️ Disaster Recovery
-
-### Backup e Recuperação TODO*
-- **RDS Backups**: Snapshots automáticos
-- **Cross-AZ**: Replicação entre zonas
-- **Point-in-Time**: Recuperação granular
-- **Data Retention**: 30 dias de histórico
-
-### Planos de Contingência TODO*
-- **Failover**: Switching automático
-- **Service Degradation**: Modo limitado
-- **Communication**: Canais de emergência
-- **Recovery Time**: RTO < 4h, RPO < 1h
-
----
-
-## 📚 Documentação Adicional
-
-- [📊 Dashboards Grafana](Dashboards-Grafana)   TODO*
-- [🔒 Guia de Segurança](Seguranca) TODO*
-- [📈 Métricas e SLIs](Metricas-SLIs) TODO*
-- [🚨 Runbook de Incidentes](Runbook-Incidentes) TODO*
-- [🔄 Fluxos de Deploy](Fluxos-Deploy) TODO*
-
-
 ## 🔗 Referências
 
 - [Documentação do ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)  
