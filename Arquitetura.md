@@ -152,7 +152,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 | **payment-queue** | FCG Service | Payment Service | Validações de compra |
 | **lambda-queue** | CRM Service | Events Service | Eventos de criação de usuários  |
 | **lambda-queue** | CRM Service | Lambda Function | Emails de boas-vindas |
-| **error-queue** | Todos | Monitoramento | Dead letter messages |
+| **error-queue** | Todos | Monitoramento | Dead letter messages para falhas |
 
 ---
 
