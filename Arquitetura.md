@@ -308,7 +308,7 @@ graph LR
 - [Prometheus](https://prometheus.io/docs/introduction/overview/)
 - [Jaeger](https://jaeger-docs.readthedocs.io/en/latest/)
 
-#### External Integrations Status
+### External Integrations Status
 - [Stripe Dashboard](https://dashboard.stripe.com) - Payment processing
 - [Brevo Console](https://app.brevo.com) - Email service  
 - [Docker Hub - kuranaga](https://hub.docker.com/u/kuranaga) - Container registry
