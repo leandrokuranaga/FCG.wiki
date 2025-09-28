@@ -174,7 +174,6 @@ O Parameter Store centraliza todas as configurações sensíveis e não-sensíve
 
 ##### **Conexões de Banco de Dados**
 ```
-/myapp/prod/ConnectionString/CRMConnection          (SecureString)
 /myapp/prod/ConnectionStrings/CRMConnection         (SecureString)
 /myapp/prod/ConnectionStrings/FCGConnection         (SecureString)
 /myapp/prod/ConnectionStrings/PaymentConnection     (SecureString)
