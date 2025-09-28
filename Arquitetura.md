@@ -122,7 +122,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - **Cluster**: `FIAP-AWS-ECS`
 - **Execução Serverless**: Sem gerenciamento de EC2
 - **Task Definitions**: Versionadas via CI/CD
-- **Auto Scaling**: Baseado em CPU/memória/Request TODO**
+- **Auto Scaling**: Baseado em CPU/memória/RequestLB
 - **Service Discovery**: Registro automático de serviços
 
 ### 🗄️ Camada de Dados
