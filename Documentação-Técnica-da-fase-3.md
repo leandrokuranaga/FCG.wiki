@@ -193,6 +193,8 @@ O método GetMostPopularGamesAsync executa uma query complexa de agregações pa
         }
     }
 }
+```
+
 Agregações para Análise (ElasticSearchService.cs):
 
 **4. O Games Service utiliza o Elasticsearch para recomendações segmentadas, aproveitando o campo genre para otimizar as sugestões:
