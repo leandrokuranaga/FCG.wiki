@@ -1,5 +1,3 @@
-# ☁️ Infraestrutura AWS - FIAP Cloud Games
-
 Documentação completa da infraestrutura na Amazon Web Services que hospeda o ecossistema de microserviços do FIAP Cloud Games.
 
 ---
