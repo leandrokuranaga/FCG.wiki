@@ -2,7 +2,7 @@
 
 Esta página documenta a arquitetura completa do projeto FIAP Cloud Games, que evoluiu de um monolito para uma arquitetura de microserviços moderna na AWS.
 
-<img alt="image" src="https://github.com/user-attachments/assets/20fdca8f-3936-4570-a39e-4cfbe5c4b51c" />
+<img width="3210" height="2208" alt="FCG-AWS" src="https://github.com/user-attachments/assets/e7880263-b789-45f8-b6f8-953749944ac6" />
 
 ---
 
@@ -33,7 +33,10 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - .NET 8 com ASP.NET Core
 - PostgreSQL para persistência
 - Redis para cache
+- MongoDB para consultas rápidas
 - JWT para autenticação
+- SQS para mensageria
+- Pattern Outbox para mensageria
 
 ### 2. 💳 Payment Service
 **Repositório**: [Fiap-Payment](https://github.com/leandrokuranaga/Fiap-Payment)
@@ -110,7 +113,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 #### Application Load Balancer (ALB)
 - Distribuição de tráfego HTTPS
 - Health checks automáticos
-- Target Groups para ECS Services
+- Target Groups para ECS e EC2 Services
 - Certificados SSL/TLS
 
 ### 🐳 Orquestração de Containers
@@ -291,127 +294,6 @@ graph LR
 - [🚨 Runbook de Incidentes](Runbook-Incidentes)
 - [🔄 Fluxos de Deploy](Fluxos-Deploy)
 
-
-/////////
-## 🌎 Região de Implantação
-
-- **Região:** `sa-east-1` (América do Sul – São Paulo)
-- **Motivo da escolha:** menor latência para usuários brasileiros e suporte aos principais serviços utilizados no projeto.
-
----
-
-## 🧱 Componentes da Arquitetura
-
-### 🕸️ VPC (Virtual Private Cloud)
-
-- Sub-redes **públicas** e **privadas** separadas.
-- Isolamento de rede entre os serviços internos e externos.
-- Tabelas de roteamento configuradas para controle do tráfego.
-
----
-
-### 🔐 Security Groups (Grupos de Segurança)
-
-- Conjunto de regras de firewall que controlam o tráfego de entrada e saída.
-- **Exemplos de uso:**
-  - Acesso HTTPS permitido apenas ao Load Balancer.
-  - Comunicação restrita entre ECS → EC2/Redis/PostgreSQL.
-  - Acesso SSH apenas via IPs autorizados.
-
----
-
-### ⚖️ Load Balancer (ALB)
-
-- **Tipo:** Application Load Balancer (Camada 7)
-- Distribui o tráfego HTTP/HTTPS entre as tarefas do ECS.
-- Health checks configurados para manter alta disponibilidade.
-
----
-
-### 🎯 Target Group
-
-- Conjunto de containers registrados no ECS que recebem tráfego do Load Balancer.
-- Associado ao serviço ECS.
-- Monitora saúde das tarefas (via ALB).
-
----
-
-### 🐳 ECS com Fargate
-
-- **Cluster:** `FIAP-AWS-ECS`
-- **Execução:** Fargate (sem necessidade de gerenciar servidores)
-- **Task Definitions:** Versionadas e atualizadas via GitHub Actions
-- **Auto Scaling:** baseado em uso de CPU/memória
-- **Deploy automático:** via GitHub Actions
-
----
-
-### 🔄 CI/CD com GitHub Actions
-
-- Pipelines configurados em `.github/workflows/`
-- Automatiza:
-  - Build e testes
-  - Publicação da imagem Docker no Docker Hub
-  - Deploy contínuo no ECS
-- Utiliza versionamento semântico com **Conventional Commits**
-
----
-
-### 🐙 Docker Hub
-
-- Armazenamento das imagens da API:
-  - `vinichantres/fiap:<tag>`
-- Base utilizada nas definições de tarefa (TaskDefinition)
-
----
-
-## 🗃️ Instâncias EC2 (Serviços de Apoio)
-
-Instâncias EC2 privadas utilizadas para serviços internos:
-
-| Serviço           | Finalidade                                    |
-|-------------------|-----------------------------------------------|
-| PostgreSQL        | Banco de dados relacional principal           |
-| Redis             | Armazenamento em cache                        |
-| Grafana           | Dashboards e visualização de métricas         |
-| Prometheus        | Coleta de métricas                            |
-| Jaeger            | Rastreamento distribuído                      |
-| OpenTelemetry     | Agente de coleta de métricas e logs           |
-| Grafana Loki      | Armazenamento e busca de logs                 |
-
----
-
-## 📊 Observabilidade
-
-| Ferramenta        | Função                                           |
-|-------------------|--------------------------------------------------|
-| **Prometheus**    | Coleta de métricas de containers e EC2           |
-| **Grafana**       | Dashboards de CPU, memória, rede e tracing       |
-| **Grafana Loki**  | Logs centralizados e estruturados                |
-| **Jaeger**        | Tracing distribuído da API                       |
-| **OpenTelemetry** | Coleta de métricas e envio centralizado          |
-
----
-
-## ✅ Segurança
-
-- Segurança em camadas (VPC + Application Level)
-- **Security Groups** isolam o tráfego por função
-- **HTTP via ALB**
-- Acesso a banco e cache restrito à VPC privada
-- Secrets protegidos em ambientes GitHub Actions
-
----
-
-## 🧭 Benefícios
-
-- ✅ **Alta disponibilidade** com Load Balancer + Auto Scaling
-- 🚀 **Deploy contínuo** e versionado via GitHub Actions
-- 🔐 **Segurança** com rede privada e controle de acesso
-- 🔍 **Observabilidade completa** com logs, métricas e tracing
-- 📦 **Arquitetura desacoplada** e escalável horizontalmente
-
----
 
 ## 🔗 Referências
 
