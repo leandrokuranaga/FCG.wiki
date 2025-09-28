@@ -146,10 +146,12 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 #### Amazon SQS
 | Fila | Origem | Destino | Propósito |
 |------|--------|---------|-----------|
-| **crm-queue** | Payment Service | CRM Service | Compras bem-sucedidas |
-| **lambda-queue** | CRM Service | Lambda Function | Emails de boas-vindas |
+| **fcg-queue** | FCG Service | FCG Service | Sincronização de dados |
 | **fcg-queue** | CRM Service | FCG Service | Sincronização de dados |
+| **crm-queue** | Payment Service | CRM Service | Compras bem-sucedidas |
 | **payment-queue** | FCG Service | Payment Service | Validações de compra |
+| **lambda-queue** | CRM Service | Events Service | Eventos de criação de usuários  |
+| **lambda-queue** | CRM Service | Lambda Function | Emails de boas-vindas |
 | **error-queue** | Todos | Monitoramento | Dead letter messages |
 
 ---
