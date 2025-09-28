@@ -106,37 +106,32 @@ A aplicação foi **decompostada em 5 componentes principais**, cada um com resp
 
 ## 🔍 Implementação do Elasticsearch
 
-### Indexação de Dados de Jogos
+O Elasticsearch foi implementado como fonte primária de leitura para o catálogo de jogos, priorizando performance nas consultas e permitindo recomendações personalizadas e métricas de popularidade.
 
-O Elasticsearch foi implementado para **otimizar buscas e criar recomendações inteligentes**:
+🗂️ Estrutura do Índice
+
+O índice é chamado "games" e é criado dinamicamente se não existir, com configuração otimizada para a arquitetura de microserviços, focando em baixa latência de indexação e recuperação:
+
+Configuração do Índice (ElasticSearchService.cs):
+
 
 **Configuração do Índice**:
-```json
-{
-  "mappings": {
-    "properties": {
-      "gameId": { "type": "integer" },
-      "title": { 
-        "type": "text",
-        "analyzer": "portuguese",
-        "fields": {
-          "keyword": { "type": "keyword" }
-        }
-      },
-      "description": { "type": "text", "analyzer": "portuguese" },
-      "genre": { "type": "keyword" },
-      "price": { "type": "float" },
-      "tags": { "type": "keyword" },
-      "releaseDate": { "type": "date" },
-      "rating": { "type": "float" }
-    }
-  }
-}
+```csharp
+var createIndexResp = await client.Indices.CreateAsync(IndexName, c => c
+    .Settings(s => s
+        .NumberOfShards(1)
+        .NumberOfReplicas(0)
+        .RefreshInterval(TimeSpan.FromSeconds(1))
+    )
+);
 ```
 
 ### Consultas Avançadas Implementadas
 
-**1. Busca por Similaridade**:
+**1. Indexação e Atualização**:
+- Indexação Assíncrona: O método IndexGamesAsync é chamado após a criação de um novo jogo no GamesService para garantir que o catálogo do Elastic seja atualizado. Ele também verifica a existência do índice e o cria se necessário.
+- Atualização de Popularidade: A função BulkUpdatePopularityAsync é utilizada para atualizar de forma eficiente o campo popularityScore dos jogos, com base na contagem de jogos que os usuários possuem (dados obtidos via CRM Service).
+
 ```csharp
 var searchResponse = await client.SearchAsync<Game>(s => s
     .Index("games")
@@ -152,23 +147,76 @@ var searchResponse = await client.SearchAsync<Game>(s => s
 );
 ```
 
-**2. Agregações para Métricas**:
+**2. . Busca e Filtragem**:
+O serviço expõe dois métodos de busca, priorizando a busca por termo/gênero (simples) e, como fallback, uma busca mais avançada baseada em DSL (Domain Specific Language), que atualmente utiliza filtros de LINQ sobre o resultado do GetAllGamesAsync:
+
+- Busca Simples por Termo ou Gênero (ElasticSearchService.cs):
 ```csharp
-var aggregationsResponse = await client.SearchAsync<Game>(s => s
-    .Index("games")
-    .Size(0)
-    .Aggregations(a => a
-        .Terms("popular_genres", t => t.Field(f => f.Genre).Size(10))
-        .DateHistogram("releases_timeline", d => d
-            .Field(f => f.ReleaseDate)
-            .CalendarInterval(DateInterval.Month)
-        )
-        .Average("average_price", av => av.Field(f => f.Price))
-    )
-);
+public async Task<IReadOnlyList<GameDocument>> SearchGamesAsync(string? searchTerm = null, string? genre = null, int limit = 50)
+{
+    // ... Implementa a busca inicial com MatchAll e posterior filtragem em memória (LINQ) ...
+    // ... Ordenação padrão: hasActivePromotion (Desc), popularityScore (Desc), price (Asc)
+}
+```
+- Busca Avançada (Simulando DSL) (ElasticSearchService.cs):
+```csharp
+public async Task<IReadOnlyList<GameDocument>> SearchGamesAsync(string? searchTerm = null, string? genre = null, int limit = 50)
+{
+    // ... Implementa a busca inicial com MatchAll e posterior filtragem em memória (LINQ) ...
+    // ... Ordenação padrão: hasActivePromotion (Desc), popularityScore (Desc), price (Asc)
+}
 ```
 
-**3. Recomendações Baseadas no Histórico**:
+**3. Agregações para Métricas de Popularidade
+O método GetMostPopularGamesAsync executa uma query complexa de agregações para gerar um objeto de análise de dados, incluindo as métricas mais relevantes do catálogo:
+```json
+// Trecho do JSON de agregação na função GetMostPopularGamesAsync
+{
+    "size": 0,
+    "aggs": {
+        "popular_games": {
+            "terms": { "field": "id", "size": 10, "order": { "avg_popularity": "desc" } },
+            "aggs": {
+                "avg_popularity": { "avg": { "field": "popularityScore" } }
+            }
+        },
+        "genre_distribution": {
+            "terms": { "field": "genre.keyword", "size": 10 },
+            "aggs": {
+                "avg_genre_popularity": { "avg": { "field": "popularityScore" } }
+            }
+        },
+        "popularity_stats": { "stats": { "field": "popularityScore" } },
+        "games_with_promotion": {
+            "filter": { "term": { "hasActivePromotion": true } },
+            // ... Mais agregações aninhadas para top promovidos
+        }
+    }
+}
+Agregações para Análise (ElasticSearchService.cs):
+
+**4. O Games Service utiliza o Elasticsearch para recomendações segmentadas, aproveitando o campo genre para otimizar as sugestões:
+
+Recomendações por Gênero (ElasticSearchService.cs):
+```csharp
+public async Task<IReadOnlyList<GameDocument>> GetRecommendationsByGenreAsync(string genre, int userId, int limit = 10)
+{
+    var resp = await client.SearchAsync<GameDocument>(s => s
+        .Indices(IndexName)
+        .Query(q => q
+            .Bool(b => b
+                .Must(m => m.Term(t => t.Field("genre").Value(genre)))
+                .Should(sh => sh.Term(t => t.Field("hasActivePromotion").Value(true)))
+            )
+        )
+        // ... Ordenado por: hasActivePromotion (Desc), popularityScore (Desc)
+        .Size(limit)
+    );
+    // ...
+}
+```
+
+**5. Recomendações Baseadas no Histórico**:
 - Análise de jogos comprados pelo usuário
 - Sugestões baseadas em gêneros preferidos
 - Recomendações por tags similares
