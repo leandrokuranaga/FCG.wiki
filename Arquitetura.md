@@ -264,7 +264,7 @@ graph LR
 - **Usuários Ativos**: DAU/MAU
 - **Revenue**: Vendas por período
 
-### Alertas Configurados
+### Alertas Configurados 
 - **High Latency**: > 1s de resposta
 - **Error Rate**: > 1% de erros 4xx/5xx
 - **Resource Usage**: CPU > 80%, Memory > 85%
@@ -274,13 +274,13 @@ graph LR
 
 ## 🛡️ Disaster Recovery
 
-### Backup e Recuperação
+### Backup e Recuperação TODO*
 - **RDS Backups**: Snapshots automáticos
 - **Cross-AZ**: Replicação entre zonas
 - **Point-in-Time**: Recuperação granular
 - **Data Retention**: 30 dias de histórico
 
-### Planos de Contingência
+### Planos de Contingência TODO*
 - **Failover**: Switching automático
 - **Service Degradation**: Modo limitado
 - **Communication**: Canais de emergência
@@ -307,5 +307,10 @@ graph LR
 - [Grafana ](https://grafana.com/docs/grafana/latest/developers/)
 - [Prometheus](https://prometheus.io/docs/introduction/overview/)
 - [Jaeger](https://jaeger-docs.readthedocs.io/en/latest/)
+
+#### External Integrations Status
+- [Stripe Dashboard](https://dashboard.stripe.com) - Payment processing
+- [Brevo Console](https://app.brevo.com) - Email service  
+- [Docker Hub - kuranaga](https://hub.docker.com/u/kuranaga) - Container registry
 
 ---
