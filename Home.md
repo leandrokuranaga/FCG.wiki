@@ -82,8 +82,8 @@ O FCG é uma plataforma fictícia que simula uma **loja de jogos digitais integr
 - **Brevo**: Envio de email
 
 ### Serverless
-- **AWS Lambda**: Function para processamento de eventos
-- **Amazon SQS**: Triggers para execução de functions
+- **AWS Lambda**: Events Service para processamento de notificações
+- **Amazon SQS**: Triggers automáticos para Lambda functions
 
 ### DevOps e CI/CD
 - **Docker**: Containerização
