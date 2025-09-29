@@ -399,7 +399,10 @@ public class OutboxService : IOutboxService
 
 ## 📈 Observabilidade e Monitoramento
 
-### Stack de Observabilidade
+
+## Utilizamos o cloudwatch para fins de aprendizado em todos os serviços, mas para o FCG em específico temos a stack do bimestre anterior também utilizada para fins de aprendizado segue abaixo stack do bimestre anterior.  
+
+### Stack de Observabilidade do 2 bimestre
 
 **OpenTelemetry Integration**:
 ```csharp
@@ -447,9 +450,7 @@ services.AddOpenTelemetry()
 - Latência P50, P90, P95, P99
 - Error rate por endpoint
 - Throughput por microsserviço
-- Database connection pool usage
-
----
+- Database c
 
 ## 🔐 Segurança Implementada
 
@@ -459,19 +460,6 @@ services.AddOpenTelemetry()
 1. **Login** → CRM Service gera JWT
 2. **API Gateway** → Valida token em todas as requisições
 3. **Microserviços** → Recebem contexto do usuário autenticado
-
-**Role-Based Access Control**:
-```csharp
-[Authorize(Roles = "Admin")]
-public class AdminController : ControllerBase
-{
-    [HttpPost]
-    public async Task<IActionResult> CreateGame([FromBody] CreateGameRequest request)
-    {
-        // Apenas admins podem criar jogos
-    }
-}
-```
 
 ### Network Security
 
@@ -553,12 +541,7 @@ public class AdminController : ControllerBase
 - Games Service: Escala conforme consultas de catálogo
 - Events Service: Serverless com scaling automático
 
-**2. Resiliência**:
-- Circuit breakers entre serviços
-- Retry policies com backoff
-- Graceful degradation
-
-**3. Desenvolvimento**:
+**2. Desenvolvimento**:
 - Teams independentes por serviço
 - Deploy contínuo sem interdependência
 - Tecnologias específicas por contexto
@@ -571,18 +554,16 @@ public class AdminController : ControllerBase
 
 | Serviço | Repositório | Tecnologia Principal |
 |---------|-------------|---------------------|
-| **Games Service** | [FCG](https://github.com/leandrokuranaga/FCG) | .NET 8 + PostgreSQL + Elasticsearch |
+| **Games Service** | [FCG](https://github.com/leandrokuranaga/FCG) | .NET 8 + PostgreSQL + Elasticsearch + MongoDB + KurrentDB |
 | **Payment Service** | [Fiap-Payment](https://github.com/leandrokuranaga/Fiap-Payment) | .NET 8 + MySQL + Stripe |
-| **CRM Service** | [Fiap-CRM](https://github.com/leandrokuranaga/Fiap-CRM) | .NET 8 + MySQL + KurrentDB |
-| **Events Service** | [Fiap-Events](https://github.com/leandrokuranaga/Fiap-Events) | AWS Lambda + .NET 8 + Brevo |
+| **CRM Service** | [Fiap-CRM](https://github.com/leandrokuranaga/Fiap-CRM) | .NET 8 + MySQL + KurrentDB + Redis |
+| **Events Service** | [Fiap-Events](https://github.com/leandrokuranaga/Fiap-Events) | AWS Lambda + .NET 8 + Brevo + Queue Trigger |
 | **API Gateway** | [Fiap-Proxy](https://github.com/leandrokuranaga/Fiap-Proxy) | .NET 8 + YARP |
 
 ### Documentação Técnica
 
-- [📘 Wiki Principal](https://github.com/leandrokuranaga/FCG/wiki)
 - [🏗️ Arquitetura](https://github.com/leandrokuranaga/FCG/wiki/Arquitetura)
 - [☁️ Infraestrutura AWS](https://github.com/leandrokuranaga/FCG/wiki/Infraestrutura-AWS)
-- [🔧 Guia de Contribuição](https://github.com/leandrokuranaga/FCG/wiki/Guia-de-Contribuição)
 
 ### Diagramas e Modelagem
 
