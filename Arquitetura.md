@@ -26,7 +26,6 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 **Responsabilidades**:
 - Catálogo de jogos digitais
 - CRUD de games (Create, Read, Update, Delete)
-- Autenticação e autorização
 - Gerenciamento de categorias
 
 **Tecnologias**:
@@ -34,7 +33,6 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - PostgreSQL para persistência
 - Redis para cache
 - MongoDB para consultas rápidas
-- JWT para autenticação
 - SQS para mensageria
 - Pattern Outbox para mensageria
 
@@ -134,7 +132,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 | **MySQL** | Bancos CRM/Payment | 3306 |
 | **Redis** | Cache distribuído | 6379 |
 | **KurrentDB** | Event Store | 2113 |
-| **ElastcSearch** | Elastcsearch| 2113 |
+| **ElasticSearch** | Elasticsearch| 2113 |
 
 #### Armazenamento e Cache
 - **EBS Volumes**: Storage persistente
@@ -158,7 +156,9 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 
 ## 📊 Stack de Observabilidade
 
-### 🔍 Monitoramento e Métricas
+### Monitoramento pelo cloudwatch
+
+### 🔍 Monitoramento e Métricas da fase 2 utilizada somente pelo FCG
 
 #### Prometheus + Grafana
 - **Coleta de Métricas**: OpenTelemetry Collector
@@ -197,8 +197,6 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 ### Comunicação
 - **API-First**: Contratos bem definidos
 - **Async Messaging**: Desacoplamento via eventos
-- **Circuit Breaker**: Resiliência a falhas
-- **Retry Policies**: Estratégias de recuperação
 
 ### Segurança
 - **Zero Trust**: Verificação em todas as camadas
@@ -231,7 +229,6 @@ graph LR
 ### Versionamento
 - **Semantic Versioning**: Major.Minor.Patch
 - **Conventional Commits**: Geração automática de changelog
-- **Feature Flags**: Controle de funcionalidades
 
 ---
 
