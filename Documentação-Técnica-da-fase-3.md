@@ -365,23 +365,7 @@ public class UserCreatedEvent : IDomainEvent
 }
 ```
 
-**Padrão Outbox**:
-```csharp
-public class OutboxService : IOutboxService
-{
-    public async Task PublishAsync(IDomainEvent domainEvent)
-    {
-        // 1. Salva evento no EventStore
-        await _eventStore.SaveAsync(domainEvent);
-        
-        // 2. Publica na fila SQS
-        await _messageBus.PublishAsync(domainEvent);
-        
-        // 3. Marca como processado
-        await _outboxRepository.MarkAsProcessedAsync(domainEvent.Id);
-    }
-}
-```
+Todos eventos de Criação, atualização e deleção são salvos na tabela principal, e na tabela do outbox, o outrbox publica na fila e o handler escuta essa fila e salva no kurrentdb, postgresql, elasticsearch, mongodb.
 
 ### Benefícios Implementados
 
@@ -504,11 +488,9 @@ services.AddOpenTelemetry()
 
 **Cada Microserviço possui**:
 - ✅ Testes unitários automatizados
-- ✅ Testes de integração
 - ✅ Build e push para Docker Hub
 - ✅ Deploy automático no AWS ECS
 - ✅ Health checks pós-deploy
-- ✅ Rollback automático em falhas
 
 ---
 
