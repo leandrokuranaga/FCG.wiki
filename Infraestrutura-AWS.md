@@ -99,7 +99,7 @@ Documentação completa da infraestrutura na Amazon Web Services que hospeda o e
 **Task Definition**: `TKS-FIAP-FCG-AWS-ESC:4`
 ```yaml
 Family: TKS-FIAP-FCG-AWS-ESC
-Image: vinichantres/fiap:latest
+Image: kuranaga/fcg:latest
 CPU: 256 (0.25 vCPU)
 Memory: 512 MB
 Port: 8080
@@ -288,7 +288,7 @@ sequenceDiagram
 
 #### Componentes de Monitoramento (EC2)
 
-Baseado nas regras do Security Group, a stack de observabilidade inclui:
+Baseado nas regras do Security Group, a stack de observabilidade da fase 2 inclui:
 
 | Serviço | Porta | Finalidade |
 |---------|-------|------------|
@@ -299,7 +299,7 @@ Baseado nas regras do Security Group, a stack de observabilidade inclui:
 | **Elasticsearch** | 9200 | Search e analytics |
 | **Kibana** | 5601 | Interface para Elasticsearch |
 
-#### CloudWatch Integration
+#### CloudWatch Integration fase 3
 
 **Log Groups Configurados:**
 ```
@@ -371,7 +371,7 @@ Cada microserviço possui pipeline automatizado que:
 #### Container Registry
 
 **Docker Hub Repositories:**
-- `vinichantres/fiap:latest` (FCG Service)
+- `kuranaga/fcg:latest` (FCG Service)
 - `kuranaga/fiap-crm:latest` (CRM Service)
 - `kuranaga/fiap-payment:latest` (Payment Service)
 - `kuranaga/fiap-proxy:latest` (Proxy Service)
