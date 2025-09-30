@@ -132,7 +132,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 | **MySQL** | Bancos CRM/Payment | 3306 |
 | **Redis** | Cache distribuído | 6379 |
 | **KurrentDB** | Event Store | 2113 |
-| **ElasticSearch** | Elasticsearch| 2113 |
+| **ElasticSearch** | Elasticsearch| 6379|
 
 #### Armazenamento e Cache
 - **EBS Volumes**: Storage persistente
