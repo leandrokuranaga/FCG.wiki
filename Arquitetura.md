@@ -229,7 +229,6 @@ graph LR
 ### Estratégias de Deploy
 - **Blue-Green**: Zero downtime deployments
 - **Rolling Updates**: Atualizações graduais
-- **Canary Releases**: Deploy progressivo
 - **Rollback**: Reversão automática em falhas
 
 ### Versionamento
