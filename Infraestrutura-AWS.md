@@ -185,11 +185,11 @@ O Parameter Store centraliza todas as configurações sensíveis e não-sensíve
 ##### **Event Store e Mensageria**
 ```
 /myapp/prod/ConnectionStrings/EventStore            (SecureString)
-/myapp/prod/ConnectionStrings/EventStoreConnection  (String)
+/myapp/prod/ConnectionStrings/EventStoreConnection  (SecureString)
 /myapp/prod/ServiceBus/AccessKey                    (SecureString)
 /myapp/prod/ServiceBus/SecretKey                    (SecureString)
 /myapp/prod/ServiceBus/CRMQueueName                 (SecureString)
-/myapp/prod/ServiceBus/LambdaQueueName             (SecureString)
+/myapp/prod/ServiceBus/LambdaQueueName              (SecureString)
 ```
 
 ##### **Segurança e Autenticação**
