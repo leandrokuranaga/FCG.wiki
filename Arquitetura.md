@@ -266,12 +266,6 @@ graph LR
 - **Usuários Ativos**: DAU/MAU
 - **Revenue**: Vendas por período
 
-### Alertas Configurados 
-- **High Latency**: > 1s de resposta
-- **Error Rate**: > 1% de erros 4xx/5xx
-- **Resource Usage**: CPU > 80%, Memory > 85%
-- **Failed Payments**: > 5% de falhas
-
 ## 🔗 Referências
 
 - [Documentação do ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)  
