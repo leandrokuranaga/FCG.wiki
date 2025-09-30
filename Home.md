@@ -150,8 +150,6 @@ Todos os microserviços possuem pipelines automatizados:
 
 ### Desenvolvimento
 - [🛠️ Guia de Contribuição](Guia-de-Contribuição)
-- [🧪 Estratégia de Testes](Estratégia-Testes)
-- [🚀 Deploy e CI/CD](Deploy-CICD)
 
 ---
 
