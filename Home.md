@@ -140,7 +140,7 @@ Todos os microserviços possuem pipelines automatizados:
 ## 📚 Documentação Técnica
 
 ### APIs
-- [📖 FCG Games API](https://github.com/leandrokuranaga/FCG/wiki/API-Documentation) TODO ***
+- [📖 FCG Games API](https://github.com/leandrokuranaga/FCG)
 - [💳 Payment Service API](https://github.com/leandrokuranaga/Fiap-Payment)
 - [👥 CRM Service API](https://github.com/leandrokuranaga/Fiap-CRM)
 - [🌐 API Gateway](https://github.com/leandrokuranaga/Fiap-Proxy)
@@ -148,7 +148,6 @@ Todos os microserviços possuem pipelines automatizados:
 ### Arquitetura
 - [🏗️ Visão Arquitetural](Arquitetura)
 - [🔄 Fluxo de Pagamentos](Fluxo-Pagamentos)
-- [📨 Sistema de Mensageria](Sistema-Mensageria)  TODO ***
 - [☁️ Infraestrutura AWS](Infraestrutura-AWS)
 
 ### Desenvolvimento
