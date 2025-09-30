@@ -183,6 +183,12 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - **Dependencies**: MySQL, Redis, APIs externas
 - **Custom Checks**: Regras de negócio específicas
 
+
+### 🔍 Monitoramento e Métricas da fase 3
+
+#### Claudwatch
+- **Coleta de Métricas**: Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
+
 ---
 
 ## 🔄 Padrões e Práticas
