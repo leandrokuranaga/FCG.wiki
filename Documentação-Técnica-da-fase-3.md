@@ -404,7 +404,6 @@ services.AddOpenTelemetry()
         builder
             .AddAspNetCoreInstrumentation()
             .AddHttpClientInstrumentation()
-            .AddPrometheusExporter();
     });
 ```
 
@@ -412,10 +411,7 @@ services.AddOpenTelemetry()
 
 | Componente | Ferramenta | Métricas Coletadas |
 |------------|------------|-------------------|
-| **Distributed Tracing** | Jaeger | Request flow, latência entre serviços |
-| **Métricas** | Prometheus + Grafana | CPU, memória, throughput, error rate |
-| **Logs** | Grafana Loki | Logs estruturados com correlation ID |
-| **Business Metrics** | Custom metrics | Conversão, receita, usuários ativos |
+| **Cloudwatch** | Cloudwatch AWS | Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas. |
 
 ### Dashboards Implementados
 
@@ -565,7 +561,7 @@ services.AddOpenTelemetry()
 - [x] **Serverless**: AWS Lambda para processamento de emails
 - [x] **API Gateway**: YARP implementado com roteamento e segurança
 - [x] **Event Sourcing**: KurrentDB para auditoria completa
-- [x] **Observabilidade**: OpenTelemetry + Jaeger + Prometheus + Grafana
+- [x] **Observabilidade**: CloudWatch
 - [x] **CI/CD**: Pipelines independentes para cada serviço
 - [x] **Deploy na Cloud**: AWS ECS com Load Balancers
 
