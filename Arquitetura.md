@@ -156,7 +156,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 
 ## 📊 Stack de Observabilidade
 
-### Monitoramento pelo cloudwatch
+### Monitoramento
 
 ### 🔍 Monitoramento e Métricas da fase 2 utilizada somente pelo FCG
 
@@ -186,7 +186,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 
 ### 🔍 Monitoramento e Métricas da fase 3
 
-#### Claudwatch
+#### Cloudwatch
 - **Coleta de Métricas**: Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
 
 ---
