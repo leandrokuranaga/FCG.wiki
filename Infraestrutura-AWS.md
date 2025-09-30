@@ -352,7 +352,7 @@ Com base na configuração do Parameter Store:
 ##### Event Store (KurrentDB)
 - **Porta**: 2113
 - **Conexão**: `/myapp/prod/ConnectionStrings/EventStore`
-- **Finalidade**: Event sourcing e pattern outbox
+- **Finalidade**: Event sourcing
 
 ---
 
