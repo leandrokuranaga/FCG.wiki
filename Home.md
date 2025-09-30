@@ -158,7 +158,6 @@ Todos os microserviços possuem pipelines automatizados:
 ### Diagramas Arquiteturais
 - [🔗 Arquitetura AWS Completa](https://miro.com/app/board/uXjVIE-KxU8=/)
 - [🔗 Fluxo de Dados - Excalidraw](https://excalidraw.com/#json=Qb-yGHTcWUloHxXqqvqQ-,mmN81zZimq-2rYZnMx-4wg)
-- [🔗 Diagrama de Comunicação](https://app.diagrams.net/fcg-communication)
 
 ### Modelagem de Domínio
 - Domain-Driven Design (DDD)
@@ -171,14 +170,14 @@ Todos os microserviços possuem pipelines automatizados:
 ## 🎯 Próximos Passos
 
 ### Roadmap Técnico
-- [ ] Implementação de Cache distribuído Redis
-- [ ] Melhorias no sistema de notificações
-- [ ] Expansão do sistema de métricas
+- ✅ Implementação de Cache distribuído Redis
+- ✅ Melhorias no sistema de notificações
+- ✅ Expansão do sistema de métricas
 - [ ] Implementação de Circuit Breaker
 - [ ] Service Mesh com Istio
 
 ### Funcionalidades
-- [ ] Sistema de reviews de jogos
+- ✅ Sistema de reviews de jogos
 - [ ] Wishlist personalizada
 - [ ] Sistema de recomendações
 - [ ] Marketplace para desenvolvedores
