@@ -17,8 +17,8 @@ O FCG é uma plataforma fictícia que simula uma **loja de jogos digitais integr
 
 ### 📈 Evolução do Projeto
 - **Fase 1**: Monolito em .NET 8 com PostgreSQL
-- **Fase 2**: Migração para microserviços
-- **Fase 3**: Implementação de pagamentos e mensageria
+- **Fase 2**: Deploy e orquestração em nuvem e implantação de observabilidade
+- **Fase 3**: Migração para microserviços e implementação de pagamentos e mensageria
 - **Atual**: Arquitetura distribuída com observabilidade completa
 
 ---
