@@ -96,17 +96,13 @@ O FCG é uma plataforma fictícia que simula uma **loja de jogos digitais integr
 ## 📊 Observabilidade e Monitoramento
 
 ### Stack de Observabilidade
-- **OpenTelemetry**: Coleta de métricas e traces
-- **Jaeger**: Distributed tracing
-- **Prometheus**: Métricas e alertas
-- **Grafana**: Dashboards e visualizações
-- **Grafana Loki**: Logs centralizados
+- **Cloudwatch**: Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
 - **Serilog**: Logging estruturado
 
 ### Métricas Monitoradas
 - Performance de APIs (latência, throughput)
-- Saúde dos containers ECS
-- Utilização de recursos (CPU, memória)
+- Saúde dos containers ECS, EC2, Lambdam, RDS e etc.
+- Utilização de recursos (CPU, memória, rede requests)
 - Transações de pagamento
 - Eventos de mensageria
 
