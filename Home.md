@@ -146,7 +146,6 @@ Todos os microserviços possuem pipelines automatizados:
 
 ### Arquitetura
 - [🏗️ Visão Arquitetural](Arquitetura)
-- [🔄 Fluxo de Pagamentos](Fluxo-Pagamentos)
 - [☁️ Infraestrutura AWS](Infraestrutura-AWS)
 
 ### Desenvolvimento
