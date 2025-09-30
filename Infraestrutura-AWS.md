@@ -425,10 +425,7 @@ Cada microserviço possui pipeline automatizado que:
 - **Configuration Backup**: Parameter Store com versioning
 
 #### Recovery Procedures
-- **RTO**: 15 minutos (restart automático)
-- **RPO**: 5 minutos (logs e parameter store)
 - **Monitoring**: CloudWatch Alarms para falhas
-- **Notification**: SNS topics para alertas
 
 ---
 
