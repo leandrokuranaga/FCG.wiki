@@ -2,7 +2,7 @@
 
 Esta página documenta a arquitetura completa do projeto FIAP Cloud Games, que evoluiu de um monolito para uma arquitetura de microserviços moderna na AWS.
 
-<img alt="FCG-AWS" src="https://github.com/user-attachments/assets/e7880263-b789-45f8-b6f8-953749944ac6" />
+<img alt="FCG-AWS" src="https://github.com/user-attachments/assets/1205895b-87c3-4f23-933b-0e270c31cd23" />
 
 ---
 
