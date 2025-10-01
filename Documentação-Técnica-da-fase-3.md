@@ -15,7 +15,7 @@ A Fase 3 do projeto FIAP Cloud Games representa uma **evolução significativa d
 - ✅ **Serverless**: Funções AWS Lambda para processamento assíncrono
 - ✅ **API Gateway**: Implementação com YARP para roteamento e segurança
 - ✅ **Event Sourcing**: Sistema completo de auditoria e rastreamento
-- ✅ **Observabilidade**: Monitoramento distribuído com OpenTelemetry
+- ✅ **Observabilidade**: Monitoramento distribuído com CloudWatch e Jaeger
 
 ---
 
@@ -412,6 +412,7 @@ services.AddOpenTelemetry()
 | Componente | Ferramenta | Métricas Coletadas |
 |------------|------------|-------------------|
 | **Cloudwatch** | Cloudwatch AWS | Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas. |
+| **Jaeger** | Trace | Serviço utilizado para coleta traces |
 
 ### Dashboards Implementados
 
@@ -561,7 +562,7 @@ services.AddOpenTelemetry()
 - [x] **Serverless**: AWS Lambda para processamento de emails
 - [x] **API Gateway**: YARP implementado com roteamento e segurança
 - [x] **Event Sourcing**: KurrentDB para auditoria completa
-- [x] **Observabilidade**: CloudWatch
+- [x] **Observabilidade**: CloudWatch e Jaeger
 - [x] **CI/CD**: Pipelines independentes para cada serviço
 - [x] **Deploy na Cloud**: AWS ECS com Load Balancers
 
