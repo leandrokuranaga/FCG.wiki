@@ -1,5 +1,3 @@
-# Documentação Técnica da Fase 3
-
 **FIAP Cloud Games** - Evolução para Arquitetura de Microserviços
 
 ---
