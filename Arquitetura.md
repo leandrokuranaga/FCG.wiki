@@ -187,7 +187,8 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 ### 🔍 Monitoramento e Métricas da fase 3
 
 #### Cloudwatch
-- **Coleta de Métricas**: Serviço utilizado para coleta de métricas, traces, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
+- **Coleta de Métricas**: Serviço utilizado para coleta de métricas, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
+- **Jaeger**: Visualização de traces entre serviços
 
 ---
 
