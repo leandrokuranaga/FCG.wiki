@@ -375,11 +375,11 @@ spec:
                 name: fcg-secrets
           resources:
             requests:
-              memory: "256Mi"
-              cpu: "250m"
+              memory: "200Mi"
+              cpu: "100m"
             limits:
-              memory: "512Mi"
-              cpu: "500m"
+              memory: "300Mi"
+              cpu: "200m"
           livenessProbe:
             httpGet:
               path: /health
@@ -413,21 +413,21 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: fcg-api
-  minReplicas: 2
-  maxReplicas: 10
+  minReplicas: 1
+  maxReplicas: 2
   metrics:
     - type: Resource
       resource:
         name: cpu
         target:
           type: Utilization
-          averageUtilization: 70
+          averageUtilization: 90
     - type: Resource
       resource:
         name: memory
         target:
           type: Utilization
-          averageUtilization: 80
+          averageUtilization: 90
   behavior:
     scaleDown:
       stabilizationWindowSeconds: 300
@@ -436,11 +436,11 @@ spec:
           value: 50
           periodSeconds: 60
     scaleUp:
-      stabilizationWindowSeconds: 0
+      stabilizationWindowSeconds: 300
       policies:
         - type: Percent
-          value: 100
-          periodSeconds: 15
+          value: 50
+          periodSeconds: 60
         - type: Pods
           value: 4
           periodSeconds: 15
@@ -502,32 +502,57 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: fcg-config
+  labels:
+    app: fcg-api
 data:
   ASPNETCORE_ENVIRONMENT: "Production"
-  Elasticsearch__Uri: "http://elasticsearch:9200"
+  TZ: "America/Sao_Paulo"
+  # MongoDB
   MongoDb__Database: "FCG"
+  # Logging
+  Serilog__MinimumLevel__Default: "Information"
+  # AWS
+  AWS_REGION: "sa-east-1"
+  ServiceBus__Region: "sa-east-1"
+  ServiceBus__FCGQueueName: "fcg-queue"
 
 # Secret
 apiVersion: v1
 kind: Secret
 metadata:
   name: fcg-secrets
+  labels:
+    app: fcg-api
 type: Opaque
-data:
-  ConnectionStrings__FCGConnection: <base64-encoded>
-  ConnectionStrings__Redis: <base64-encoded>
-  ServiceBus__AccessKey: <base64-encoded>
-  ServiceBus__SecretKey: <base64-encoded>
+stringData:
+  # Database - Substituídos via envsubst no GitHub Actions
+  ConnectionStrings__FCGConnection: "${FCG_CONNECTION}"
+  ConnectionStrings__RedisConnectionString: "${REDIS_CONNECTION}"
+  ConnectionStrings__EventStore: "${EVENTSTORE_CONNECTION}"
+  # MongoDB
+  MongoDb__ConnectionString: "${MONGODB_CONNECTION}"
+  # AWS ServiceBus
+  ServiceBus__AccessKey: "${AWS_SQS_ACCESS_KEY}"
+  ServiceBus__SecretKey: "${AWS_SQS_SECRET_KEY}"
+  # AWS SDK Standard Credentials (para health checks e SDK)
+  AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+  AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+  # AWS Credentials para CloudWatch (usado pelo código)
+  AWS_SQS_ACCESS_KEY: "${AWS_SQS_ACCESS_KEY}"
+  AWS_SQS_SECRET_KEY: "${AWS_SQS_SECRET_KEY}"
+  # Elasticsearch Cloud
+  ConnectionStrings__Elasticsearch: "${ELASTICSEARCH_CONNECTION}"
+
 ```
 
 ### Recursos por Microsservico
 
 | Servico | CPU Request | CPU Limit | Memory Request | Memory Limit | Min Replicas | Max Replicas |
 |---------|-------------|-----------|----------------|--------------|--------------|--------------|
-| FCG API | 250m | 500m | 256Mi | 512Mi | 2 | 10 |
-| CRM API | 250m | 500m | 256Mi | 512Mi | 2 | 10 |
-| Payment API | 250m | 500m | 256Mi | 512Mi | 2 | 10 |
-| Proxy Gateway | 100m | 250m | 128Mi | 256Mi | 2 | 10 |
+| FCG API | 100m | 200m | 200Mi | 300Mi | 1 | 2 |
+| CRM API | 100m | 200m | 200Mi | 300Mi | 1 | 1 |
+| Payment API | 50m | 100m | 250Mi | 300Mi | 1 | 3 |
+| Proxy Gateway | 100m | 200m | 200Mi | 300Mi | 1 | 1 |
 
 ### Comandos de Deploy
 
@@ -552,166 +577,6 @@ kubectl top pods
 
 ## 4. Monitoramento
 
-### Stack de Observabilidade
-
-```
-+-----------------------------------------------------------------------------+
-|                         OBSERVABILIDADE - FCG                                |
-|                                                                              |
-|  +---------------+  +---------------+  +---------------+                    |
-|  |    METRICAS   |  |      LOGS     |  |     TRACES    |                    |
-|  |   Prometheus  |  |   Loki + ELK  |  |     Jaeger    |                    |
-|  |   (port 9090) |  | (port 3100)   |  |  (port 16686) |                    |
-|  +-------+-------+  +-------+-------+  +-------+-------+                    |
-|          |                  |                  |                             |
-|          +------------------+------------------+                             |
-|                             |                                                |
-|                  +----------v----------+                                    |
-|                  |      Grafana        |                                    |
-|                  |    (port 3000)      |                                    |
-|                  |   admin:admin123    |                                    |
-|                  +---------------------+                                    |
-|                                                                              |
-|  +---------------+  +---------------+  +---------------+                    |
-|  |   Elasticsearch|  |     Kibana    |  |    Filebeat   |                    |
-|  |   (port 9201) |  |  (port 5601)  |  |   (log ship)  |                    |
-|  +---------------+  +---------------+  +---------------+                    |
-+-----------------------------------------------------------------------------+
-```
-
-### Componentes de Monitoramento
-
-| Componente | Porta | Funcao |
-|------------|-------|--------|
-| **Prometheus** | 9090 | Coleta de metricas |
-| **Grafana** | 3000 | Dashboards e visualizacao |
-| **Jaeger** | 16686 | Distributed tracing |
-| **Loki** | 3100 | Agregacao de logs |
-| **Elasticsearch** | 9201 | Busca e indexacao de logs |
-| **Kibana** | 5601 | Visualizacao de logs |
-| **Filebeat** | - | Shipping de logs para Elasticsearch |
-
-### APM - Application Performance Monitoring
-
-#### OpenTelemetry (Distributed Tracing)
-
-```csharp
-// Configuracao nos microsservicos
-builder.Services.AddOpenTelemetry()
-    .WithTracing(tracing => tracing
-        .AddAspNetCoreInstrumentation()
-        .AddHttpClientInstrumentation()
-        .AddJaegerExporter());
-```
-
-#### Health Checks
-
-| Servico | Endpoint | Verificacoes |
-|---------|----------|--------------|
-| FCG API | `/health` | PostgreSQL, MongoDB, Redis, Elasticsearch |
-| Fiap-CRM | `/health` | MySQL, Redis |
-| Fiap-Payment | `/health`, `/health/ready` | MySQL, Stripe |
-| Fiap-Proxy | `/health` | Upstream services |
-
-#### Logging Estruturado (Serilog)
-
-```csharp
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .WriteTo.GrafanaLoki("http://loki:3100")
-    .Enrich.FromLogContext()
-    .Enrich.WithCorrelationId()
-    .CreateLogger();
-```
-
-### Metricas para Autoscaling
-
-| Metrica | Descricao | Threshold HPA |
-|---------|-----------|---------------|
-| CPU Utilization | Uso de CPU do pod | 70% |
-| Memory Utilization | Uso de memoria do pod | 80% |
-
-### Docker Compose (Desenvolvimento)
-
-```yaml
-services:
-  prometheus:
-    image: prom/prometheus
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-
-  grafana:
-    image: grafana/grafana:9.5.2
-    ports:
-      - "3000:3000"
-    environment:
-      GF_SECURITY_ADMIN_PASSWORD: admin123
-
-  jaeger:
-    image: jaegertracing/all-in-one:latest
-    ports:
-      - "16686:16686"
-      - "14268:14268"
-
-  loki:
-    image: grafana/loki:latest
-    ports:
-      - "3100:3100"
-
-  elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.1.3
-    ports:
-      - "9201:9200"
-
-  kibana:
-    image: docker.elastic.co/kibana/kibana:9.1.3
-    ports:
-      - "5601:5601"
-```
-
----
-
-## Requisitos Tecnicos Implementados
-
-### Comunicacao entre Microsservicos
-
-- [x] Implementar AWS SQS para comunicacao entre os microsservicos
-- [x] Criar eventos assincronos para pagamentos (`PaymentCompletedEvent`)
-- [x] Criar eventos assincronos para notificacoes (`CreateUserIntegrationEvent`)
-- [x] Implementar Outbox Pattern com KurrentDB
-- [ ] (Opcional) Configurar retry policy
-- [ ] (Opcional) Implementar dead-letter queues
-
-### Containerizacao com Docker
-
-- [x] Criar Dockerfiles para todos os microsservicos
-- [x] Utilizar imagens base otimizadas (Alpine)
-- [x] Implementar multi-stage builds
-- [x] Configurar usuario nao-root
-- [x] Adicionar health checks nos Dockerfiles
-
-### Orquestracao com Kubernetes
-
-- [x] Criar manifests Kubernetes para cada microsservico
-- [x] Definir Deployments com probes (liveness/readiness)
-- [x] Configurar Services (ClusterIP)
-- [x] Implementar HPA (Horizontal Pod Autoscaler)
-- [x] Criar ConfigMaps para configuracoes
-- [x] Criar Secrets para dados sensiveis
-- [x] Utilizar Kustomize para agregacao
-- [x] Configurar Ingress para roteamento externo
-
-### Monitoramento
-
-- [x] Implementar APM com OpenTelemetry/Jaeger
-- [x] Expor metricas para Prometheus (`/metrics`)
-- [x] Configurar Health Checks em todos os servicos
-- [x] Implementar logging estruturado com Serilog
-- [x] Configurar Grafana para dashboards
-- [x] Configurar Elasticsearch + Kibana para logs
-- [ ] (Opcional) Implementar Zabbix para alertas
 
 ---
 
@@ -779,8 +644,6 @@ kubectl get hpa -n fiap-games
 - [Kubernetes Documentation](https://kubernetes.io/docs/)
 - [Docker Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [AWS SQS Developer Guide](https://docs.aws.amazon.com/sqs/)
-- [Prometheus Documentation](https://prometheus.io/docs/)
-- [OpenTelemetry .NET](https://opentelemetry.io/docs/instrumentation/net/)
 - [YARP Documentation](https://microsoft.github.io/reverse-proxy/)
 
 ### CI/CD Status
