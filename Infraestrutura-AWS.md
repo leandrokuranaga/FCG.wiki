@@ -13,7 +13,7 @@ Documentação completa da infraestrutura na Amazon Web Services que hospeda o e
 - **Account ID**: `433980487130`
 
 ### Arquitetura de Referência
-<img width="3210" height="2230" alt="FCG- drawio" src="https://github.com/user-attachments/assets/3e5a5c40-7c4e-4d4c-b697-f379e955f16c" />
+<img alt="FCG- drawio" src="https://github.com/user-attachments/assets/3e5a5c40-7c4e-4d4c-b697-f379e955f16c" />
 ---
 
 ## 🏗️ Componentes da Infraestrutura
