@@ -222,7 +222,7 @@ graph LR
     B --> C[Build & Test]
     C --> D[Docker Build]
     D --> E[Docker Hub]
-    E --> F[ECS Deploy]
+    E --> F[EKS Deploy]
     F --> G[Health Check]
     G --> H[Production]
 ```
