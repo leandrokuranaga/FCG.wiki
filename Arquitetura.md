@@ -2,7 +2,7 @@
 
 Esta página documenta a arquitetura completa do projeto FIAP Cloud Games, que evoluiu de um monolito para uma arquitetura de microserviços moderna na AWS.
 
-<img alt="FCG- drawio" src="https://github.com/user-attachments/assets/f1137a19-b0d7-4db4-b7d3-f8f5216d6e34" />
+<img alt="FCG-K8S drawio" src="https://github.com/user-attachments/assets/c800b34b-df51-417a-8eee-13801b45127c" />
 
 ---
 
@@ -126,7 +126,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - **Node Groups**: Auto-scaling baseado em demanda
 - **Managed Node Groups**: Gerenciamento automático de patches e atualizações
 
-<img alt="FCG-K8S drawio" src="https://github.com/user-attachments/assets/c800b34b-df51-417a-8eee-13801b45127c" />
+<img alt="image" src="https://github.com/user-attachments/assets/e86ca1bd-d1b2-424b-a586-7684c044b909" />
 
 #### Recursos Kubernetes Implementados
 
