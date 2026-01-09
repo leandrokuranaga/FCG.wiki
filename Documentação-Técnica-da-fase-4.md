@@ -577,6 +577,15 @@ kubectl top pods
 
 ## 4. Monitoramento
 
+Logs. 
+<img width="1743" height="979" alt="image" src="https://github.com/user-attachments/assets/ae90c43f-4937-458d-a63c-5fccc4449e0e" />
+
+Métricas
+<img width="1782" height="940" alt="image" src="https://github.com/user-attachments/assets/2f1c11fb-3afe-42aa-96af-40435caaf776" />
+
+Tracing
+<img width="1647" height="908" alt="image" src="https://github.com/user-attachments/assets/dd7092f1-1303-43cc-8f3d-6d36990c79d5" />
+
 
 ---
 
