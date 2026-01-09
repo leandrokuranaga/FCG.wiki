@@ -14,6 +14,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - **Comunicação Assíncrona**: Eventos via SQS para desacoplamento
 - **Consistência Eventual**: Pattern Outbox para garantir integridade
 - **API Gateway**: Ponto único de entrada com proxy reverso
+- **Orquestração Kubernetes**: Gerenciamento automatizado de containers via Amazon EKS
 - **Observabilidade Completa**: Logs, métricas e tracing distribuído
 
 ---
@@ -105,7 +106,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 #### VPC (Virtual Private Cloud)
 - **Região**: `sa-east-1` (São Paulo)
 - **Sub-redes Públicas**: Para Load Balancer e NAT Gateway
-- **Sub-redes Privadas**: Para containers ECS e databases
+- **Sub-redes Privadas**: Para containers EKS e databases
 - **Security Groups**: Firewall por camadas
 
 #### Application Load Balancer (ALB)
@@ -114,15 +115,49 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - Target Groups para ECS e EC2 Services
 - Certificados SSL/TLS
 
-### 🐳 Orquestração de Containers
+## 🐳 Orquestração de Containers com Kubernetes
 
-#### ECS com Fargate
-- **Cluster**: `FIAP-AWS-ECS`
-- **Execução Serverless**: Sem gerenciamento de EC2
-- **Task Definitions**: Versionadas via CI/CD
-- **Auto Scaling**: Baseado em CPU/memória/RequestLB
-- **Service Discovery**: Registro automático de serviços
+### Amazon EKS (Elastic Kubernetes Service)
 
+#### Cluster Configuration
+- **Cluster Name**: `FIAP-AWS-EKS`
+- **Kubernetes Version**: Latest stable
+- **Região**: `sa-east-1` (São Paulo)
+- **Node Groups**: Auto-scaling baseado em demanda
+- **Managed Node Groups**: Gerenciamento automático de patches e atualizações
+
+<img width="3210" height="2226" alt="FCG-K8S drawio" src="https://github.com/user-attachments/assets/c800b34b-df51-417a-8eee-13801b45127c" />
+
+#### Recursos Kubernetes Implementados
+
+##### Deployments
+- **Rolling Updates**: Atualizações graduais sem downtime
+- **Replica Sets**: Garantia de disponibilidade com múltiplas réplicas
+- **Auto-scaling**: HPA (Horizontal Pod Autoscaler) baseado em CPU/memória
+- **Resource Limits**: Quotas definidas por deployment
+
+##### Services
+- **ClusterIP**: Comunicação interna entre microserviços
+- **LoadBalancer**: Exposição de serviços via ALB
+- **Service Discovery**: DNS interno do Kubernetes para resolução de nomes
+
+##### Ingress Controller
+- **AWS Load Balancer Controller**: Roteamento externo via ALB
+- **Path-based routing**: Distribuição de tráfego por rotas
+- **SSL/TLS Termination**: Certificados gerenciados no ALB
+- **Annotations**: Configurações avançadas de balanceamento
+
+##### ConfigMaps e Secrets
+- **ConfigMaps**: Configurações não-sensíveis (URLs, features flags)
+- **Secrets**: Credenciais sensíveis (database passwords, API keys)
+- **AWS Secrets Manager Integration**: Sincronização automática de secrets
+- **External Secrets Operator**: Gerenciamento centralizado
+
+##### Health Probes
+- **Liveness Probe**: Reinicia pod com falha (endpoint `/health`)
+- **Readiness Probe**: Remove pod do balanceamento quando não está pronto
+- **Startup Probe**: Aguarda inicialização de aplicações lentas
+- **Configuração**: Intervalo de 30s, 3 tentativas de retry
 ### 🗄️ Camada de Dados
 
 #### Instâncias EC2 Privadas
@@ -133,6 +168,43 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 | **Redis** | Cache distribuído | 6379 |
 | **KurrentDB** | Event Store | 2113 |
 | **ElasticSearch** | Elasticsearch| 6379|
+
+---
+
+## 🐋 Docker - Imagens Otimizadas
+
+### Multi-Stage Build
+
+Implementação de builds otimizados para reduzir tamanho e melhorar segurança:
+
+**Build Stage**:
+- Base image: `mcr.microsoft.com/dotnet/sdk:8.0-alpine`
+- Compilação do código-fonte
+- Restauração de dependências
+
+**Runtime Stage**:
+- Base image: `mcr.microsoft.com/dotnet/aspnet:8.0-alpine`
+- Apenas binários necessários para execução
+- Menor superfície de ataque
+
+
+### Otimizações Implementadas
+
+- **Imagem Alpine**: ~100MB (50% menor que Debian)
+- **Layer Caching**: `.csproj` copiado primeiro para cache de dependências
+- **Usuário non-root**: Execução com appuser (UID 1000)
+- **Health checks integrados**: Endpoint `/health` configurado no container
+- **Labels com metadados**: Versionamento e rastreabilidade da build
+
+### Segurança
+
+- **Superfície de ataque reduzida**: Alpine contém apenas pacotes essenciais
+- **Sem pacotes desnecessários**: Apenas runtime necessário
+- **Imagens assinadas**: Verificação de integridade
+- **Scan de vulnerabilidades**: Integrado no CI/CD pipeline
+- **Labels com metadados da build**: Rastreabilidade completa
+
+---
 
 #### Armazenamento e Cache
 - **EBS Volumes**: Storage persistente
@@ -156,39 +228,66 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 
 ## 📊 Stack de Observabilidade
 
-### Monitoramento
+### 🔍 Monitoramento e Métricas Fase 3
 
-### 🔍 Monitoramento e Métricas da fase 2 utilizada somente pelo FCG
+#### Amazon CloudWatch
+- **Coleta de Métricas**: Métricas nativas do EKS (CPU, memória, rede)
+- **Container Insights**: Métricas detalhadas de pods e nodes
+- **Logs Centralizados**: Agregação de logs de todos os microserviços
+- **Dashboards Customizados**: Visualizações de negócio e infraestrutura
+- **Alertas Inteligentes**: Notificações via SNS/Slack para anomalias
+- **Log Insights**: Queries SQL-like para análise de logs
+
+#### Distributed Tracing
+- **Jaeger**: Visualização de traces entre serviços
+- **X-Ray Integration**: Traces distribuídos nativos da AWS
+- **OpenTelemetry**: Instrumentação automática de aplicações
+- **Custom Spans**: Operações críticas de negócio rastreadas
+
+### 🔍 Monitoramento Fase 2 (Legado - FCG)
 
 #### Prometheus + Grafana
 - **Coleta de Métricas**: OpenTelemetry Collector
 - **Dashboards**: Performance, saúde dos serviços, negócio
 - **Alertas**: Slack/Email para anomalias
 
-#### Distributed Tracing
-- **Jaeger**: Visualização de traces entre serviços
-- **OpenTelemetry**: Instrumentação automática
-- **Custom Spans**: Operações críticas de negócio
-
 #### Logs Centralizados
-- **Grafana Loki**: Armazenamento de logs
+- **Grafana Loki**: Armazenamento de logs (descontinuado na fase 3)
 - **Serilog**: Logging estruturado em JSON
 - **Correlation ID**: Rastreamento entre requests
 
-### 🚨 Health Checks e Monitoramento
+### 🚨 Health Checks e Probes
+
+#### Kubernetes Probes Configuration
+
+**Liveness Probe**:
+```yaml
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 30
+  periodSeconds: 30
+  failureThreshold: 3
+```
+
+**Readiness Probe**:
+```yaml
+readinessProbe:
+  httpGet:
+    path: /health/ready
+    port: 8080
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
+```
 
 #### Verificações de Saúde
-- `/health`: Status geral da aplicação
+- `/health`: Status geral da aplicação (liveness)
 - `/health/ready`: Readiness probe para Kubernetes
-- **Dependencies**: MySQL, Redis, APIs externas
+- **Dependencies Check**: MySQL, Redis, APIs externas
 - **Custom Checks**: Regras de negócio específicas
-
-
-### 🔍 Monitoramento e Métricas da fase 3
-
-#### Cloudwatch
-- **Coleta de Métricas**: Serviço utilizado para coleta de métricas, logs centralizados, criação de dashboards, visualizações e configuração de alertas.
-- **Jaeger**: Visualização de traces entre serviços
+- **Startup Probe**: Para serviços com inicialização lenta
 
 ---
 
@@ -208,9 +307,16 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 ### Segurança
 - **Zero Trust**: Verificação em todas as camadas
 - **JWT Tokens**: Autenticação stateless
-- **RBAC**: Controle de acesso baseado em roles
+- **RBAC Kubernetes**: Controle de acesso a recursos do cluster
+- **Pod Security Policies**: Restrições de segurança em pods
 - **Secrets Management**: Variáveis sensíveis protegidas
+- **Image Scanning**: Verificação de vulnerabilidades em containers
 
+### DevOps e GitOps
+- **Infrastructure as Code**: Terraform para provisionamento
+- **GitOps**: Flux ou ArgoCD para deploy declarativo
+- **Immutable Infrastructure**: Containers imutáveis
+- **Feature Flags**: Controle de features em runtime
 ---
 
 ## 🚀 CI/CD e Deploy
@@ -222,7 +328,7 @@ graph LR
     B --> C[Build & Test]
     C --> D[Docker Build]
     D --> E[Docker Hub]
-    E --> F[EKS Deploy]
+    E --> F[ECS Deploy]
     F --> G[Health Check]
     G --> H[Production]
 ```
