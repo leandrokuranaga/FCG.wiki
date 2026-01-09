@@ -126,7 +126,7 @@ O FCG implementa uma **arquitetura de microserviços** com os seguintes princíp
 - **Node Groups**: Auto-scaling baseado em demanda
 - **Managed Node Groups**: Gerenciamento automático de patches e atualizações
 
-<img width="3210" height="2226" alt="FCG-K8S drawio" src="https://github.com/user-attachments/assets/c800b34b-df51-417a-8eee-13801b45127c" />
+<img alt="FCG-K8S drawio" src="https://github.com/user-attachments/assets/c800b34b-df51-417a-8eee-13801b45127c" />
 
 #### Recursos Kubernetes Implementados
 
